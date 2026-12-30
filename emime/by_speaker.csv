@@ -1,0 +1,469 @@
+model,noise,group,contrast,speaker,trials,delta_pp,flip_pct,score_delta
+aasist,10dB,clones,double,MF1,60,-33.333333,33.333333,-1.801737
+aasist,10dB,clones,double,MF3,60,-31.666667,31.666667,-1.614154
+aasist,10dB,clones,double,MF4,60,-33.333333,33.333333,-1.687577
+aasist,10dB,clones,double,MF5,60,-8.333333,8.333333,-1.603192
+aasist,10dB,clones,double,MF6,60,-16.666667,16.666667,-1.709475
+aasist,10dB,clones,double,MF7,60,-18.333333,18.333333,-1.708939
+aasist,10dB,clones,double,MM1,60,-10.0,10.0,-1.557073
+aasist,10dB,clones,double,MM2,60,-5.0,5.0,-1.546516
+aasist,10dB,clones,double,MM3,60,0.0,0.0,-1.608919
+aasist,10dB,clones,double,MM4,40,-22.5,22.5,-1.55137
+aasist,10dB,clones,double,MM5,60,-5.0,5.0,-1.663463
+aasist,10dB,clones,double,MM6,60,0.0,0.0,-1.243762
+aasist,10dB,clones,double,MM7,40,-17.5,17.5,-1.446354
+aasist,10dB,clones,continue,MF1,60,0.0,0.0,0.082246
+aasist,10dB,clones,continue,MF3,60,0.0,0.0,0.377776
+aasist,10dB,clones,continue,MF4,60,0.0,0.0,0.188207
+aasist,10dB,clones,continue,MF5,60,0.0,0.0,0.140916
+aasist,10dB,clones,continue,MF6,60,0.0,0.0,0.209044
+aasist,10dB,clones,continue,MF7,60,0.0,0.0,0.355762
+aasist,10dB,clones,continue,MM1,60,0.0,0.0,0.168605
+aasist,10dB,clones,continue,MM2,60,0.0,0.0,0.177226
+aasist,10dB,clones,continue,MM3,60,0.0,0.0,0.158238
+aasist,10dB,clones,continue,MM4,40,0.0,0.0,-0.119022
+aasist,10dB,clones,continue,MM5,60,0.0,0.0,0.216996
+aasist,10dB,clones,continue,MM6,60,0.0,0.0,0.123873
+aasist,10dB,clones,continue,MM7,40,0.0,0.0,-0.050636
+aasist,10dB,clones,fade,MF1,60,0.0,0.0,0.649149
+aasist,10dB,clones,fade,MF3,60,0.0,0.0,0.754666
+aasist,10dB,clones,fade,MF4,60,0.0,0.0,0.809933
+aasist,10dB,clones,fade,MF5,60,0.0,0.0,0.63124
+aasist,10dB,clones,fade,MF6,60,0.0,0.0,0.649591
+aasist,10dB,clones,fade,MF7,60,0.0,0.0,0.745293
+aasist,10dB,clones,fade,MM1,60,0.0,0.0,0.536161
+aasist,10dB,clones,fade,MM2,60,0.0,0.0,0.558153
+aasist,10dB,clones,fade,MM3,60,0.0,0.0,0.459212
+aasist,10dB,clones,fade,MM4,40,0.0,0.0,0.391664
+aasist,10dB,clones,fade,MM5,60,0.0,0.0,0.580536
+aasist,10dB,clones,fade,MM6,60,0.0,0.0,0.376481
+aasist,10dB,clones,fade,MM7,40,0.0,0.0,0.429565
+mms,10dB,clones,double,MF1,60,1.666667,1.666667,-0.006111
+mms,10dB,clones,double,MF3,60,0.0,0.0,-0.010631
+mms,10dB,clones,double,MF4,60,0.0,0.0,0.000815
+mms,10dB,clones,double,MF5,60,0.0,0.0,-0.001235
+mms,10dB,clones,double,MF6,60,0.0,0.0,0.006598
+mms,10dB,clones,double,MF7,60,0.0,0.0,-0.008409
+mms,10dB,clones,double,MM1,60,0.0,0.0,-0.007611
+mms,10dB,clones,double,MM2,60,0.0,0.0,0.001851
+mms,10dB,clones,double,MM3,60,0.0,0.0,-0.006522
+mms,10dB,clones,double,MM4,40,0.0,0.0,0.005237
+mms,10dB,clones,double,MM5,60,0.0,0.0,0.005104
+mms,10dB,clones,double,MM6,60,0.0,0.0,-0.004221
+mms,10dB,clones,double,MM7,40,0.0,0.0,0.005818
+mms,10dB,clones,continue,MF1,60,0.0,6.666667,0.21413
+mms,10dB,clones,continue,MF3,60,0.0,0.0,-0.215925
+mms,10dB,clones,continue,MF4,60,-1.666667,5.0,-0.582095
+mms,10dB,clones,continue,MF5,60,6.666667,6.666667,0.72567
+mms,10dB,clones,continue,MF6,60,3.333333,3.333333,0.128963
+mms,10dB,clones,continue,MF7,60,-3.333333,10.0,-0.75634
+mms,10dB,clones,continue,MM1,60,-8.333333,8.333333,-0.398245
+mms,10dB,clones,continue,MM2,60,-3.333333,3.333333,-0.274532
+mms,10dB,clones,continue,MM3,60,-5.0,5.0,-0.519613
+mms,10dB,clones,continue,MM4,40,5.0,20.0,0.269152
+mms,10dB,clones,continue,MM5,60,0.0,0.0,-0.43936
+mms,10dB,clones,continue,MM6,60,-10.0,10.0,-0.578981
+mms,10dB,clones,continue,MM7,40,-15.0,15.0,-0.673056
+mms,10dB,clones,fade,MF1,60,-8.333333,8.333333,-0.979121
+mms,10dB,clones,fade,MF3,60,0.0,0.0,-0.68187
+mms,10dB,clones,fade,MF4,60,-6.666667,6.666667,-0.603869
+mms,10dB,clones,fade,MF5,60,-5.0,8.333333,-0.657451
+mms,10dB,clones,fade,MF6,60,-13.333333,13.333333,-0.359796
+mms,10dB,clones,fade,MF7,60,-10.0,10.0,-0.829239
+mms,10dB,clones,fade,MM1,60,-11.666667,11.666667,-1.050505
+mms,10dB,clones,fade,MM2,60,-13.333333,13.333333,-1.58633
+mms,10dB,clones,fade,MM3,60,-1.666667,11.666667,-0.500195
+mms,10dB,clones,fade,MM4,40,-7.5,7.5,-0.492614
+mms,10dB,clones,fade,MM5,60,0.0,0.0,-0.579158
+mms,10dB,clones,fade,MM6,60,-3.333333,6.666667,-0.607425
+mms,10dB,clones,fade,MM7,40,0.0,20.0,-0.614724
+aasist,10dB,genuine,double,MF1,15,26.666667,26.666667,-1.727867
+aasist,10dB,genuine,double,MF3,15,20.0,20.0,-1.308514
+aasist,10dB,genuine,double,MF4,15,53.333333,53.333333,-1.747068
+aasist,10dB,genuine,double,MF5,15,46.666667,46.666667,-1.638769
+aasist,10dB,genuine,double,MF6,15,0.0,0.0,-1.665396
+aasist,10dB,genuine,double,MF7,15,0.0,0.0,-1.457778
+aasist,10dB,genuine,double,MM1,15,20.0,20.0,-1.660453
+aasist,10dB,genuine,double,MM2,15,33.333333,33.333333,-1.692624
+aasist,10dB,genuine,double,MM3,15,26.666667,26.666667,-1.641493
+aasist,10dB,genuine,double,MM4,10,20.0,20.0,-1.615289
+aasist,10dB,genuine,double,MM5,15,0.0,0.0,-1.748588
+aasist,10dB,genuine,double,MM6,15,0.0,0.0,-1.596477
+aasist,10dB,genuine,double,MM7,10,0.0,0.0,-1.186365
+aasist,10dB,genuine,continue,MF1,15,0.0,0.0,0.049981
+aasist,10dB,genuine,continue,MF3,15,0.0,0.0,0.424346
+aasist,10dB,genuine,continue,MF4,15,0.0,0.0,0.886462
+aasist,10dB,genuine,continue,MF5,15,0.0,0.0,0.524451
+aasist,10dB,genuine,continue,MF6,15,0.0,0.0,-0.180835
+aasist,10dB,genuine,continue,MF7,15,0.0,0.0,0.147532
+aasist,10dB,genuine,continue,MM1,15,0.0,0.0,0.297349
+aasist,10dB,genuine,continue,MM2,15,0.0,0.0,0.141713
+aasist,10dB,genuine,continue,MM3,15,0.0,0.0,0.807658
+aasist,10dB,genuine,continue,MM4,10,0.0,0.0,0.520445
+aasist,10dB,genuine,continue,MM5,15,0.0,0.0,-0.066761
+aasist,10dB,genuine,continue,MM6,15,0.0,0.0,0.340568
+aasist,10dB,genuine,continue,MM7,10,0.0,0.0,0.119156
+aasist,10dB,genuine,fade,MF1,15,0.0,0.0,0.752298
+aasist,10dB,genuine,fade,MF3,15,0.0,0.0,0.702264
+aasist,10dB,genuine,fade,MF4,15,0.0,0.0,0.899645
+aasist,10dB,genuine,fade,MF5,15,0.0,0.0,0.944947
+aasist,10dB,genuine,fade,MF6,15,0.0,0.0,0.504187
+aasist,10dB,genuine,fade,MF7,15,0.0,0.0,0.743891
+aasist,10dB,genuine,fade,MM1,15,0.0,0.0,0.396724
+aasist,10dB,genuine,fade,MM2,15,0.0,0.0,0.66123
+aasist,10dB,genuine,fade,MM3,15,0.0,0.0,0.920426
+aasist,10dB,genuine,fade,MM4,10,0.0,0.0,0.601635
+aasist,10dB,genuine,fade,MM5,15,0.0,0.0,0.41764
+aasist,10dB,genuine,fade,MM6,15,0.0,0.0,0.463306
+aasist,10dB,genuine,fade,MM7,10,0.0,0.0,0.478504
+mms,10dB,genuine,double,MF1,15,0.0,0.0,-0.000221
+mms,10dB,genuine,double,MF3,15,0.0,0.0,0.000698
+mms,10dB,genuine,double,MF4,15,0.0,0.0,-0.000637
+mms,10dB,genuine,double,MF5,15,0.0,0.0,-0.00166
+mms,10dB,genuine,double,MF6,15,0.0,0.0,0.00433
+mms,10dB,genuine,double,MF7,15,0.0,0.0,0.00456
+mms,10dB,genuine,double,MM1,15,0.0,0.0,-0.00957
+mms,10dB,genuine,double,MM2,15,0.0,0.0,0.010531
+mms,10dB,genuine,double,MM3,15,0.0,0.0,-0.002311
+mms,10dB,genuine,double,MM4,10,0.0,0.0,-0.004865
+mms,10dB,genuine,double,MM5,15,0.0,0.0,0.003815
+mms,10dB,genuine,double,MM6,15,0.0,0.0,-0.016083
+mms,10dB,genuine,double,MM7,10,0.0,0.0,-0.001958
+mms,10dB,genuine,continue,MF1,15,0.0,0.0,0.132431
+mms,10dB,genuine,continue,MF3,15,0.0,0.0,-0.381665
+mms,10dB,genuine,continue,MF4,15,0.0,0.0,-0.130967
+mms,10dB,genuine,continue,MF5,15,0.0,0.0,0.215982
+mms,10dB,genuine,continue,MF6,15,0.0,0.0,-0.164594
+mms,10dB,genuine,continue,MF7,15,0.0,0.0,0.418009
+mms,10dB,genuine,continue,MM1,15,0.0,0.0,0.15864
+mms,10dB,genuine,continue,MM2,15,0.0,0.0,0.206356
+mms,10dB,genuine,continue,MM3,15,0.0,0.0,0.568378
+mms,10dB,genuine,continue,MM4,10,0.0,0.0,0.913419
+mms,10dB,genuine,continue,MM5,15,0.0,0.0,0.542637
+mms,10dB,genuine,continue,MM6,15,-6.666667,6.666667,1.387677
+mms,10dB,genuine,continue,MM7,10,0.0,0.0,-0.067786
+mms,10dB,genuine,fade,MF1,15,0.0,0.0,-0.610518
+mms,10dB,genuine,fade,MF3,15,6.666667,6.666667,-0.404358
+mms,10dB,genuine,fade,MF4,15,0.0,0.0,-0.70546
+mms,10dB,genuine,fade,MF5,15,0.0,0.0,-0.955738
+mms,10dB,genuine,fade,MF6,15,0.0,0.0,-0.711931
+mms,10dB,genuine,fade,MF7,15,0.0,0.0,-0.165465
+mms,10dB,genuine,fade,MM1,15,0.0,0.0,-0.533419
+mms,10dB,genuine,fade,MM2,15,0.0,0.0,-0.368254
+mms,10dB,genuine,fade,MM3,15,0.0,0.0,-0.901867
+mms,10dB,genuine,fade,MM4,10,0.0,0.0,-2.253983
+mms,10dB,genuine,fade,MM5,15,0.0,0.0,0.112518
+mms,10dB,genuine,fade,MM6,15,0.0,13.333333,-0.02823
+mms,10dB,genuine,fade,MM7,10,0.0,0.0,-0.175393
+aasist,10dB,CosyVoice 2,double,MF1,15,-26.666667,26.666667,-1.622343
+aasist,10dB,CosyVoice 2,double,MF3,15,-33.333333,33.333333,-1.679609
+aasist,10dB,CosyVoice 2,double,MF4,15,-6.666667,6.666667,-1.555431
+aasist,10dB,CosyVoice 2,double,MF5,15,0.0,0.0,-1.446446
+aasist,10dB,CosyVoice 2,double,MF6,15,-33.333333,33.333333,-1.748324
+aasist,10dB,CosyVoice 2,double,MF7,15,0.0,0.0,-1.720163
+aasist,10dB,CosyVoice 2,double,MM1,15,0.0,0.0,-1.276835
+aasist,10dB,CosyVoice 2,double,MM2,15,0.0,0.0,-1.501262
+aasist,10dB,CosyVoice 2,double,MM3,15,0.0,0.0,-1.657466
+aasist,10dB,CosyVoice 2,double,MM4,10,0.0,0.0,-1.388335
+aasist,10dB,CosyVoice 2,double,MM5,15,-6.666667,6.666667,-1.910984
+aasist,10dB,CosyVoice 2,double,MM6,15,0.0,0.0,-1.047874
+aasist,10dB,CosyVoice 2,double,MM7,10,0.0,0.0,-1.050078
+aasist,10dB,CosyVoice 2,continue,MF1,15,0.0,0.0,0.082712
+aasist,10dB,CosyVoice 2,continue,MF3,15,0.0,0.0,0.617096
+aasist,10dB,CosyVoice 2,continue,MF4,15,0.0,0.0,0.267631
+aasist,10dB,CosyVoice 2,continue,MF5,15,0.0,0.0,0.217795
+aasist,10dB,CosyVoice 2,continue,MF6,15,0.0,0.0,0.354894
+aasist,10dB,CosyVoice 2,continue,MF7,15,0.0,0.0,0.365447
+aasist,10dB,CosyVoice 2,continue,MM1,15,0.0,0.0,-0.040025
+aasist,10dB,CosyVoice 2,continue,MM2,15,0.0,0.0,0.072526
+aasist,10dB,CosyVoice 2,continue,MM3,15,0.0,0.0,0.191606
+aasist,10dB,CosyVoice 2,continue,MM4,10,0.0,0.0,-0.00625
+aasist,10dB,CosyVoice 2,continue,MM5,15,0.0,0.0,0.400883
+aasist,10dB,CosyVoice 2,continue,MM6,15,0.0,0.0,0.343719
+aasist,10dB,CosyVoice 2,continue,MM7,10,0.0,0.0,-0.394749
+aasist,10dB,CosyVoice 2,fade,MF1,15,0.0,0.0,0.574975
+aasist,10dB,CosyVoice 2,fade,MF3,15,0.0,0.0,0.812069
+aasist,10dB,CosyVoice 2,fade,MF4,15,0.0,0.0,0.693601
+aasist,10dB,CosyVoice 2,fade,MF5,15,0.0,0.0,0.4267
+aasist,10dB,CosyVoice 2,fade,MF6,15,0.0,0.0,0.586267
+aasist,10dB,CosyVoice 2,fade,MF7,15,0.0,0.0,0.607366
+aasist,10dB,CosyVoice 2,fade,MM1,15,0.0,0.0,0.276611
+aasist,10dB,CosyVoice 2,fade,MM2,15,0.0,0.0,0.456101
+aasist,10dB,CosyVoice 2,fade,MM3,15,0.0,0.0,0.465343
+aasist,10dB,CosyVoice 2,fade,MM4,10,0.0,0.0,0.376838
+aasist,10dB,CosyVoice 2,fade,MM5,15,0.0,0.0,0.818203
+aasist,10dB,CosyVoice 2,fade,MM6,15,0.0,0.0,0.441154
+aasist,10dB,CosyVoice 2,fade,MM7,10,0.0,0.0,0.179537
+mms,10dB,CosyVoice 2,double,MF1,15,0.0,0.0,-0.007442
+mms,10dB,CosyVoice 2,double,MF3,15,0.0,0.0,-0.000728
+mms,10dB,CosyVoice 2,double,MF4,15,0.0,0.0,-0.001509
+mms,10dB,CosyVoice 2,double,MF5,15,0.0,0.0,0.006528
+mms,10dB,CosyVoice 2,double,MF6,15,0.0,0.0,0.003128
+mms,10dB,CosyVoice 2,double,MF7,15,0.0,0.0,-0.015009
+mms,10dB,CosyVoice 2,double,MM1,15,0.0,0.0,-0.002194
+mms,10dB,CosyVoice 2,double,MM2,15,0.0,0.0,0.007167
+mms,10dB,CosyVoice 2,double,MM3,15,0.0,0.0,-0.004225
+mms,10dB,CosyVoice 2,double,MM4,10,0.0,0.0,-0.002836
+mms,10dB,CosyVoice 2,double,MM5,15,0.0,0.0,0.006595
+mms,10dB,CosyVoice 2,double,MM6,15,0.0,0.0,-0.010067
+mms,10dB,CosyVoice 2,double,MM7,10,0.0,0.0,0.004548
+mms,10dB,CosyVoice 2,continue,MF1,15,0.0,0.0,0.316476
+mms,10dB,CosyVoice 2,continue,MF3,15,0.0,0.0,-0.197877
+mms,10dB,CosyVoice 2,continue,MF4,15,0.0,0.0,-0.077855
+mms,10dB,CosyVoice 2,continue,MF5,15,13.333333,13.333333,1.132042
+mms,10dB,CosyVoice 2,continue,MF6,15,0.0,0.0,-0.935052
+mms,10dB,CosyVoice 2,continue,MF7,15,0.0,0.0,-1.356259
+mms,10dB,CosyVoice 2,continue,MM1,15,0.0,0.0,-0.585416
+mms,10dB,CosyVoice 2,continue,MM2,15,0.0,0.0,-0.208926
+mms,10dB,CosyVoice 2,continue,MM3,15,0.0,0.0,0.315495
+mms,10dB,CosyVoice 2,continue,MM4,10,10.0,10.0,0.746467
+mms,10dB,CosyVoice 2,continue,MM5,15,0.0,0.0,-0.353882
+mms,10dB,CosyVoice 2,continue,MM6,15,0.0,0.0,-0.250694
+mms,10dB,CosyVoice 2,continue,MM7,10,0.0,0.0,0.260587
+mms,10dB,CosyVoice 2,fade,MF1,15,0.0,0.0,-0.397357
+mms,10dB,CosyVoice 2,fade,MF3,15,0.0,0.0,-1.265686
+mms,10dB,CosyVoice 2,fade,MF4,15,0.0,0.0,-0.214922
+mms,10dB,CosyVoice 2,fade,MF5,15,-20.0,20.0,-0.736199
+mms,10dB,CosyVoice 2,fade,MF6,15,0.0,0.0,0.147585
+mms,10dB,CosyVoice 2,fade,MF7,15,0.0,0.0,0.231829
+mms,10dB,CosyVoice 2,fade,MM1,15,0.0,0.0,-0.67635
+mms,10dB,CosyVoice 2,fade,MM2,15,0.0,0.0,-0.717871
+mms,10dB,CosyVoice 2,fade,MM3,15,-6.666667,6.666667,-0.69213
+mms,10dB,CosyVoice 2,fade,MM4,10,0.0,0.0,0.392936
+mms,10dB,CosyVoice 2,fade,MM5,15,0.0,0.0,-0.412054
+mms,10dB,CosyVoice 2,fade,MM6,15,0.0,0.0,-0.447694
+mms,10dB,CosyVoice 2,fade,MM7,10,40.0,40.0,0.960827
+aasist,10dB,F5-TTS,double,MF1,15,-53.333333,53.333333,-1.974632
+aasist,10dB,F5-TTS,double,MF3,15,-33.333333,33.333333,-1.461852
+aasist,10dB,F5-TTS,double,MF4,15,-93.333333,93.333333,-2.020221
+aasist,10dB,F5-TTS,double,MF5,15,-33.333333,33.333333,-1.64463
+aasist,10dB,F5-TTS,double,MF6,15,0.0,0.0,-1.492671
+aasist,10dB,F5-TTS,double,MF7,15,-46.666667,46.666667,-1.753439
+aasist,10dB,F5-TTS,double,MM1,15,-13.333333,13.333333,-1.611971
+aasist,10dB,F5-TTS,double,MM2,15,-20.0,20.0,-1.77259
+aasist,10dB,F5-TTS,double,MM3,15,0.0,0.0,-1.729396
+aasist,10dB,F5-TTS,double,MM4,10,-90.0,90.0,-2.409715
+aasist,10dB,F5-TTS,double,MM5,15,-13.333333,13.333333,-1.864716
+aasist,10dB,F5-TTS,double,MM6,15,0.0,0.0,-1.30684
+aasist,10dB,F5-TTS,double,MM7,10,-20.0,20.0,-1.61743
+aasist,10dB,F5-TTS,continue,MF1,15,0.0,0.0,-0.039863
+aasist,10dB,F5-TTS,continue,MF3,15,0.0,0.0,0.475564
+aasist,10dB,F5-TTS,continue,MF4,15,0.0,0.0,0.98566
+aasist,10dB,F5-TTS,continue,MF5,15,0.0,0.0,0.476532
+aasist,10dB,F5-TTS,continue,MF6,15,0.0,0.0,-0.162236
+aasist,10dB,F5-TTS,continue,MF7,15,0.0,0.0,0.348219
+aasist,10dB,F5-TTS,continue,MM1,15,0.0,0.0,0.320533
+aasist,10dB,F5-TTS,continue,MM2,15,0.0,0.0,0.284162
+aasist,10dB,F5-TTS,continue,MM3,15,0.0,0.0,0.185531
+aasist,10dB,F5-TTS,continue,MM4,10,0.0,0.0,0.297226
+aasist,10dB,F5-TTS,continue,MM5,15,0.0,0.0,-0.082113
+aasist,10dB,F5-TTS,continue,MM6,15,0.0,0.0,0.220654
+aasist,10dB,F5-TTS,continue,MM7,10,0.0,0.0,-0.483579
+aasist,10dB,F5-TTS,fade,MF1,15,0.0,0.0,0.707933
+aasist,10dB,F5-TTS,fade,MF3,15,0.0,0.0,0.819598
+aasist,10dB,F5-TTS,fade,MF4,15,0.0,0.0,1.147916
+aasist,10dB,F5-TTS,fade,MF5,15,0.0,0.0,0.90542
+aasist,10dB,F5-TTS,fade,MF6,15,0.0,0.0,0.617404
+aasist,10dB,F5-TTS,fade,MF7,15,0.0,0.0,1.00344
+aasist,10dB,F5-TTS,fade,MM1,15,0.0,0.0,0.58336
+aasist,10dB,F5-TTS,fade,MM2,15,0.0,0.0,0.710212
+aasist,10dB,F5-TTS,fade,MM3,15,0.0,0.0,0.448749
+aasist,10dB,F5-TTS,fade,MM4,10,0.0,0.0,0.585699
+aasist,10dB,F5-TTS,fade,MM5,15,0.0,0.0,0.587767
+aasist,10dB,F5-TTS,fade,MM6,15,0.0,0.0,0.522538
+aasist,10dB,F5-TTS,fade,MM7,10,0.0,0.0,0.516346
+mms,10dB,F5-TTS,double,MF1,15,6.666667,6.666667,0.000334
+mms,10dB,F5-TTS,double,MF3,15,0.0,0.0,-0.023536
+mms,10dB,F5-TTS,double,MF4,15,0.0,0.0,0.0053
+mms,10dB,F5-TTS,double,MF5,15,0.0,0.0,-0.005822
+mms,10dB,F5-TTS,double,MF6,15,0.0,0.0,0.007866
+mms,10dB,F5-TTS,double,MF7,15,0.0,0.0,-0.010219
+mms,10dB,F5-TTS,double,MM1,15,0.0,0.0,-0.011155
+mms,10dB,F5-TTS,double,MM2,15,0.0,0.0,-0.00658
+mms,10dB,F5-TTS,double,MM3,15,0.0,0.0,-0.004029
+mms,10dB,F5-TTS,double,MM4,10,0.0,0.0,0.012997
+mms,10dB,F5-TTS,double,MM5,15,0.0,0.0,0.010624
+mms,10dB,F5-TTS,double,MM6,15,0.0,0.0,0.005332
+mms,10dB,F5-TTS,double,MM7,10,0.0,0.0,0.010695
+mms,10dB,F5-TTS,continue,MF1,15,0.0,26.666667,-0.286831
+mms,10dB,F5-TTS,continue,MF3,15,0.0,0.0,-0.896401
+mms,10dB,F5-TTS,continue,MF4,15,-6.666667,20.0,-0.559107
+mms,10dB,F5-TTS,continue,MF5,15,13.333333,13.333333,0.298518
+mms,10dB,F5-TTS,continue,MF6,15,13.333333,13.333333,0.250498
+mms,10dB,F5-TTS,continue,MF7,15,-26.666667,26.666667,-2.218014
+mms,10dB,F5-TTS,continue,MM1,15,-6.666667,6.666667,-0.700895
+mms,10dB,F5-TTS,continue,MM2,15,-13.333333,13.333333,-1.320373
+mms,10dB,F5-TTS,continue,MM3,15,-20.0,20.0,-2.656433
+mms,10dB,F5-TTS,continue,MM4,10,-10.0,50.0,-0.089876
+mms,10dB,F5-TTS,continue,MM5,15,0.0,0.0,-1.225546
+mms,10dB,F5-TTS,continue,MM6,15,-40.0,40.0,-1.947946
+mms,10dB,F5-TTS,continue,MM7,10,-50.0,50.0,-1.961307
+mms,10dB,F5-TTS,fade,MF1,15,-33.333333,33.333333,-2.123618
+mms,10dB,F5-TTS,fade,MF3,15,0.0,0.0,-0.443375
+mms,10dB,F5-TTS,fade,MF4,15,-26.666667,26.666667,-1.032302
+mms,10dB,F5-TTS,fade,MF5,15,0.0,13.333333,-0.533844
+mms,10dB,F5-TTS,fade,MF6,15,-6.666667,6.666667,-0.423776
+mms,10dB,F5-TTS,fade,MF7,15,-33.333333,33.333333,-1.732341
+mms,10dB,F5-TTS,fade,MM1,15,-20.0,20.0,-1.18529
+mms,10dB,F5-TTS,fade,MM2,15,-33.333333,33.333333,-2.952599
+mms,10dB,F5-TTS,fade,MM3,15,6.666667,33.333333,-0.885335
+mms,10dB,F5-TTS,fade,MM4,10,-30.0,30.0,-1.782261
+mms,10dB,F5-TTS,fade,MM5,15,0.0,0.0,-0.656544
+mms,10dB,F5-TTS,fade,MM6,15,-13.333333,26.666667,-1.420839
+mms,10dB,F5-TTS,fade,MM7,10,-20.0,20.0,-1.128166
+aasist,10dB,GLM-TTS,double,MF1,15,-20.0,20.0,-1.740112
+aasist,10dB,GLM-TTS,double,MF3,15,-26.666667,26.666667,-1.678871
+aasist,10dB,GLM-TTS,double,MF4,15,-33.333333,33.333333,-1.634
+aasist,10dB,GLM-TTS,double,MF5,15,0.0,0.0,-1.742477
+aasist,10dB,GLM-TTS,double,MF6,15,-13.333333,13.333333,-1.878018
+aasist,10dB,GLM-TTS,double,MF7,15,-6.666667,6.666667,-1.704915
+aasist,10dB,GLM-TTS,double,MM1,15,-26.666667,26.666667,-1.91234
+aasist,10dB,GLM-TTS,double,MM2,15,0.0,0.0,-1.491194
+aasist,10dB,GLM-TTS,double,MM3,15,0.0,0.0,-1.753054
+aasist,10dB,GLM-TTS,double,MM4,10,0.0,0.0,-1.190254
+aasist,10dB,GLM-TTS,double,MM5,15,0.0,0.0,-1.573763
+aasist,10dB,GLM-TTS,double,MM6,15,0.0,0.0,-1.254483
+aasist,10dB,GLM-TTS,double,MM7,10,0.0,0.0,-1.583564
+aasist,10dB,GLM-TTS,continue,MF1,15,0.0,0.0,0.429033
+aasist,10dB,GLM-TTS,continue,MF3,15,0.0,0.0,0.282263
+aasist,10dB,GLM-TTS,continue,MF4,15,0.0,0.0,-0.319214
+aasist,10dB,GLM-TTS,continue,MF5,15,0.0,0.0,-0.090157
+aasist,10dB,GLM-TTS,continue,MF6,15,0.0,0.0,0.449987
+aasist,10dB,GLM-TTS,continue,MF7,15,0.0,0.0,0.463793
+aasist,10dB,GLM-TTS,continue,MM1,15,0.0,0.0,0.240891
+aasist,10dB,GLM-TTS,continue,MM2,15,0.0,0.0,0.241927
+aasist,10dB,GLM-TTS,continue,MM3,15,0.0,0.0,0.186911
+aasist,10dB,GLM-TTS,continue,MM4,10,0.0,0.0,-0.824365
+aasist,10dB,GLM-TTS,continue,MM5,15,0.0,0.0,0.556163
+aasist,10dB,GLM-TTS,continue,MM6,15,0.0,0.0,0.019366
+aasist,10dB,GLM-TTS,continue,MM7,10,0.0,0.0,-0.011948
+aasist,10dB,GLM-TTS,fade,MF1,15,0.0,0.0,0.67736
+aasist,10dB,GLM-TTS,fade,MF3,15,0.0,0.0,0.660292
+aasist,10dB,GLM-TTS,fade,MF4,15,0.0,0.0,0.780055
+aasist,10dB,GLM-TTS,fade,MF5,15,0.0,0.0,0.631659
+aasist,10dB,GLM-TTS,fade,MF6,15,0.0,0.0,0.741545
+aasist,10dB,GLM-TTS,fade,MF7,15,0.0,0.0,0.598268
+aasist,10dB,GLM-TTS,fade,MM1,15,0.0,0.0,0.684234
+aasist,10dB,GLM-TTS,fade,MM2,15,0.0,0.0,0.562876
+aasist,10dB,GLM-TTS,fade,MM3,15,0.0,0.0,0.567808
+aasist,10dB,GLM-TTS,fade,MM4,10,0.0,0.0,0.2101
+aasist,10dB,GLM-TTS,fade,MM5,15,0.0,0.0,0.592327
+aasist,10dB,GLM-TTS,fade,MM6,15,0.0,0.0,0.222117
+aasist,10dB,GLM-TTS,fade,MM7,10,0.0,0.0,0.323995
+mms,10dB,GLM-TTS,double,MF1,15,0.0,0.0,-0.013353
+mms,10dB,GLM-TTS,double,MF3,15,0.0,0.0,-0.010145
+mms,10dB,GLM-TTS,double,MF4,15,0.0,0.0,0.000913
+mms,10dB,GLM-TTS,double,MF5,15,0.0,0.0,0.001048
+mms,10dB,GLM-TTS,double,MF6,15,0.0,0.0,0.012826
+mms,10dB,GLM-TTS,double,MF7,15,0.0,0.0,-0.004013
+mms,10dB,GLM-TTS,double,MM1,15,0.0,0.0,-0.012698
+mms,10dB,GLM-TTS,double,MM2,15,0.0,0.0,0.008063
+mms,10dB,GLM-TTS,double,MM3,15,0.0,0.0,-0.007168
+mms,10dB,GLM-TTS,double,MM4,10,0.0,0.0,0.007162
+mms,10dB,GLM-TTS,double,MM5,15,0.0,0.0,0.002625
+mms,10dB,GLM-TTS,double,MM6,15,0.0,0.0,-0.008771
+mms,10dB,GLM-TTS,double,MM7,10,0.0,0.0,0.004844
+mms,10dB,GLM-TTS,continue,MF1,15,0.0,0.0,0.613356
+mms,10dB,GLM-TTS,continue,MF3,15,0.0,0.0,0.112195
+mms,10dB,GLM-TTS,continue,MF4,15,0.0,0.0,-1.706711
+mms,10dB,GLM-TTS,continue,MF5,15,0.0,0.0,0.961584
+mms,10dB,GLM-TTS,continue,MF6,15,0.0,0.0,0.266453
+mms,10dB,GLM-TTS,continue,MF7,15,13.333333,13.333333,0.53337
+mms,10dB,GLM-TTS,continue,MM1,15,-26.666667,26.666667,-0.405945
+mms,10dB,GLM-TTS,continue,MM2,15,0.0,0.0,0.31135
+mms,10dB,GLM-TTS,continue,MM3,15,0.0,0.0,-0.511942
+mms,10dB,GLM-TTS,continue,MM4,10,20.0,20.0,0.330246
+mms,10dB,GLM-TTS,continue,MM5,15,0.0,0.0,-0.345478
+mms,10dB,GLM-TTS,continue,MM6,15,0.0,0.0,-0.18671
+mms,10dB,GLM-TTS,continue,MM7,10,-10.0,10.0,-1.075458
+mms,10dB,GLM-TTS,fade,MF1,15,0.0,0.0,-0.834949
+mms,10dB,GLM-TTS,fade,MF3,15,0.0,0.0,-0.509166
+mms,10dB,GLM-TTS,fade,MF4,15,0.0,0.0,-1.064223
+mms,10dB,GLM-TTS,fade,MF5,15,0.0,0.0,-0.536162
+mms,10dB,GLM-TTS,fade,MF6,15,-40.0,40.0,-0.497937
+mms,10dB,GLM-TTS,fade,MF7,15,-6.666667,6.666667,-0.988785
+mms,10dB,GLM-TTS,fade,MM1,15,-26.666667,26.666667,-1.908134
+mms,10dB,GLM-TTS,fade,MM2,15,-20.0,20.0,-2.165058
+mms,10dB,GLM-TTS,fade,MM3,15,-6.666667,6.666667,-0.596593
+mms,10dB,GLM-TTS,fade,MM4,10,0.0,0.0,0.432297
+mms,10dB,GLM-TTS,fade,MM5,15,0.0,0.0,-0.995453
+mms,10dB,GLM-TTS,fade,MM6,15,0.0,0.0,-0.110135
+mms,10dB,GLM-TTS,fade,MM7,10,-20.0,20.0,-0.564866
+aasist,10dB,Qwen3-TTS,double,MF1,15,-33.333333,33.333333,-1.869863
+aasist,10dB,Qwen3-TTS,double,MF3,15,-33.333333,33.333333,-1.636285
+aasist,10dB,Qwen3-TTS,double,MF4,15,0.0,0.0,-1.540657
+aasist,10dB,Qwen3-TTS,double,MF5,15,0.0,0.0,-1.579213
+aasist,10dB,Qwen3-TTS,double,MF6,15,-20.0,20.0,-1.718889
+aasist,10dB,Qwen3-TTS,double,MF7,15,-20.0,20.0,-1.65724
+aasist,10dB,Qwen3-TTS,double,MM1,15,0.0,0.0,-1.427145
+aasist,10dB,Qwen3-TTS,double,MM2,15,0.0,0.0,-1.421017
+aasist,10dB,Qwen3-TTS,double,MM3,15,0.0,0.0,-1.29576
+aasist,10dB,Qwen3-TTS,double,MM4,10,0.0,0.0,-1.217176
+aasist,10dB,Qwen3-TTS,double,MM5,15,0.0,0.0,-1.30439
+aasist,10dB,Qwen3-TTS,double,MM6,15,0.0,0.0,-1.36585
+aasist,10dB,Qwen3-TTS,double,MM7,10,-50.0,50.0,-1.534342
+aasist,10dB,Qwen3-TTS,continue,MF1,15,0.0,0.0,-0.142897
+aasist,10dB,Qwen3-TTS,continue,MF3,15,0.0,0.0,0.136182
+aasist,10dB,Qwen3-TTS,continue,MF4,15,0.0,0.0,-0.181248
+aasist,10dB,Qwen3-TTS,continue,MF5,15,0.0,0.0,-0.040504
+aasist,10dB,Qwen3-TTS,continue,MF6,15,0.0,0.0,0.19353
+aasist,10dB,Qwen3-TTS,continue,MF7,15,0.0,0.0,0.245588
+aasist,10dB,Qwen3-TTS,continue,MM1,15,0.0,0.0,0.153021
+aasist,10dB,Qwen3-TTS,continue,MM2,15,0.0,0.0,0.110288
+aasist,10dB,Qwen3-TTS,continue,MM3,15,0.0,0.0,0.068902
+aasist,10dB,Qwen3-TTS,continue,MM4,10,0.0,0.0,0.057302
+aasist,10dB,Qwen3-TTS,continue,MM5,15,0.0,0.0,-0.00695
+aasist,10dB,Qwen3-TTS,continue,MM6,15,0.0,0.0,-0.088247
+aasist,10dB,Qwen3-TTS,continue,MM7,10,0.0,0.0,0.687734
+aasist,10dB,Qwen3-TTS,fade,MF1,15,0.0,0.0,0.636326
+aasist,10dB,Qwen3-TTS,fade,MF3,15,0.0,0.0,0.726703
+aasist,10dB,Qwen3-TTS,fade,MF4,15,0.0,0.0,0.618162
+aasist,10dB,Qwen3-TTS,fade,MF5,15,0.0,0.0,0.56118
+aasist,10dB,Qwen3-TTS,fade,MF6,15,0.0,0.0,0.65315
+aasist,10dB,Qwen3-TTS,fade,MF7,15,0.0,0.0,0.772097
+aasist,10dB,Qwen3-TTS,fade,MM1,15,0.0,0.0,0.600439
+aasist,10dB,Qwen3-TTS,fade,MM2,15,0.0,0.0,0.503422
+aasist,10dB,Qwen3-TTS,fade,MM3,15,0.0,0.0,0.354947
+aasist,10dB,Qwen3-TTS,fade,MM4,10,0.0,0.0,0.394019
+aasist,10dB,Qwen3-TTS,fade,MM5,15,0.0,0.0,0.323846
+aasist,10dB,Qwen3-TTS,fade,MM6,15,0.0,0.0,0.320114
+aasist,10dB,Qwen3-TTS,fade,MM7,10,0.0,0.0,0.698383
+mms,10dB,Qwen3-TTS,double,MF1,15,0.0,0.0,-0.003984
+mms,10dB,Qwen3-TTS,double,MF3,15,0.0,0.0,-0.008113
+mms,10dB,Qwen3-TTS,double,MF4,15,0.0,0.0,-0.001443
+mms,10dB,Qwen3-TTS,double,MF5,15,0.0,0.0,-0.006693
+mms,10dB,Qwen3-TTS,double,MF6,15,0.0,0.0,0.00257
+mms,10dB,Qwen3-TTS,double,MF7,15,0.0,0.0,-0.004394
+mms,10dB,Qwen3-TTS,double,MM1,15,0.0,0.0,-0.004399
+mms,10dB,Qwen3-TTS,double,MM2,15,0.0,0.0,-0.001244
+mms,10dB,Qwen3-TTS,double,MM3,15,0.0,0.0,-0.010666
+mms,10dB,Qwen3-TTS,double,MM4,10,0.0,0.0,0.003628
+mms,10dB,Qwen3-TTS,double,MM5,15,0.0,0.0,0.000569
+mms,10dB,Qwen3-TTS,double,MM6,15,0.0,0.0,-0.003378
+mms,10dB,Qwen3-TTS,double,MM7,10,0.0,0.0,0.003186
+mms,10dB,Qwen3-TTS,continue,MF1,15,0.0,0.0,0.213521
+mms,10dB,Qwen3-TTS,continue,MF3,15,0.0,0.0,0.118382
+mms,10dB,Qwen3-TTS,continue,MF4,15,0.0,0.0,0.015295
+mms,10dB,Qwen3-TTS,continue,MF5,15,0.0,0.0,0.510534
+mms,10dB,Qwen3-TTS,continue,MF6,15,0.0,0.0,0.933952
+mms,10dB,Qwen3-TTS,continue,MF7,15,0.0,0.0,0.015545
+mms,10dB,Qwen3-TTS,continue,MM1,15,0.0,0.0,0.099275
+mms,10dB,Qwen3-TTS,continue,MM2,15,0.0,0.0,0.119818
+mms,10dB,Qwen3-TTS,continue,MM3,15,0.0,0.0,0.77443
+mms,10dB,Qwen3-TTS,continue,MM4,10,0.0,0.0,0.08977
+mms,10dB,Qwen3-TTS,continue,MM5,15,0.0,0.0,0.167468
+mms,10dB,Qwen3-TTS,continue,MM6,15,0.0,0.0,0.069427
+mms,10dB,Qwen3-TTS,continue,MM7,10,0.0,0.0,0.083955
+mms,10dB,Qwen3-TTS,fade,MF1,15,0.0,0.0,-0.560562
+mms,10dB,Qwen3-TTS,fade,MF3,15,0.0,0.0,-0.509252
+mms,10dB,Qwen3-TTS,fade,MF4,15,0.0,0.0,-0.104029
+mms,10dB,Qwen3-TTS,fade,MF5,15,0.0,0.0,-0.823597
+mms,10dB,Qwen3-TTS,fade,MF6,15,-6.666667,6.666667,-0.665056
+mms,10dB,Qwen3-TTS,fade,MF7,15,0.0,0.0,-0.827661
+mms,10dB,Qwen3-TTS,fade,MM1,15,0.0,0.0,-0.432245
+mms,10dB,Qwen3-TTS,fade,MM2,15,0.0,0.0,-0.50979
+mms,10dB,Qwen3-TTS,fade,MM3,15,0.0,0.0,0.173276
+mms,10dB,Qwen3-TTS,fade,MM4,10,0.0,0.0,-1.01343
+mms,10dB,Qwen3-TTS,fade,MM5,15,0.0,0.0,-0.252582
+mms,10dB,Qwen3-TTS,fade,MM6,15,0.0,0.0,-0.451032
+mms,10dB,Qwen3-TTS,fade,MM7,10,0.0,0.0,-1.726692

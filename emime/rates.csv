@@ -1,0 +1,241 @@
+model,noise,group,view,clips,trials,errors,pooled_pct,speaker_pct
+aasist,clean,clones,quiet.prefix,148,148,145,97.972973,98.076923
+aasist,clean,clones,quiet.continued,148,148,147,99.324324,99.358974
+aasist,clean,clones,quiet.faded,148,148,148,100.0,100.0
+aasist,clean,clones,median.prefix,148,148,132,89.189189,89.423077
+aasist,clean,clones,median.continued,148,148,143,96.621622,96.794872
+aasist,clean,clones,median.faded,148,148,145,97.972973,98.076923
+aasist,clean,clones,reference.prefix,148,148,124,83.783784,84.294872
+aasist,clean,clones,reference.continued,148,148,140,94.594595,94.871795
+aasist,clean,clones,reference.faded,148,148,145,97.972973,98.076923
+aasist,clean,clones,double.prefix,148,148,131,88.513514,88.782051
+mms,clean,clones,quiet.prefix,148,148,32,21.621622,21.474359
+mms,clean,clones,quiet.continued,148,148,20,13.513514,13.141026
+mms,clean,clones,quiet.faded,148,148,19,12.837838,12.179487
+mms,clean,clones,median.prefix,148,148,32,21.621622,21.474359
+mms,clean,clones,median.continued,148,148,20,13.513514,13.141026
+mms,clean,clones,median.faded,148,148,19,12.837838,12.179487
+mms,clean,clones,reference.prefix,148,148,32,21.621622,21.474359
+mms,clean,clones,reference.continued,148,148,20,13.513514,13.141026
+mms,clean,clones,reference.faded,148,148,18,12.162162,11.538462
+mms,clean,clones,double.prefix,148,148,32,21.621622,21.474359
+aasist,10dB,clones,quiet.prefix,148,740,740,100.0,100.0
+aasist,10dB,clones,quiet.continued,148,740,740,100.0,100.0
+aasist,10dB,clones,quiet.faded,148,740,740,100.0,100.0
+aasist,10dB,clones,median.prefix,148,740,577,77.972973,77.820513
+aasist,10dB,clones,median.continued,148,740,666,90.0,89.871795
+aasist,10dB,clones,median.faded,148,740,733,99.054054,98.782051
+aasist,10dB,clones,reference.prefix,148,740,269,36.351351,37.628205
+aasist,10dB,clones,reference.continued,148,740,303,40.945946,41.474359
+aasist,10dB,clones,reference.faded,148,740,433,58.513514,58.782051
+aasist,10dB,clones,double.prefix,148,740,627,84.72973,84.487179
+mms,10dB,clones,quiet.prefix,148,740,680,91.891892,91.538462
+mms,10dB,clones,quiet.continued,148,740,663,89.594595,89.102564
+mms,10dB,clones,quiet.faded,148,740,633,85.540541,85.320513
+mms,10dB,clones,median.prefix,148,740,681,92.027027,91.666667
+mms,10dB,clones,median.continued,148,740,664,89.72973,89.294872
+mms,10dB,clones,median.faded,148,740,636,85.945946,85.769231
+mms,10dB,clones,reference.prefix,148,740,682,92.162162,91.794872
+mms,10dB,clones,reference.continued,148,740,664,89.72973,89.294872
+mms,10dB,clones,reference.faded,148,740,636,85.945946,85.769231
+mms,10dB,clones,double.prefix,148,740,681,92.027027,91.666667
+aasist,clean,genuine,quiet.prefix,37,37,0,0.0,0.0
+aasist,clean,genuine,quiet.continued,37,37,0,0.0,0.0
+aasist,clean,genuine,quiet.faded,37,37,0,0.0,0.0
+aasist,clean,genuine,median.prefix,37,37,16,43.243243,41.025641
+aasist,clean,genuine,median.continued,37,37,4,10.810811,10.25641
+aasist,clean,genuine,median.faded,37,37,2,5.405405,5.128205
+aasist,clean,genuine,reference.prefix,37,37,21,56.756757,56.410256
+aasist,clean,genuine,reference.continued,37,37,14,37.837838,35.897436
+aasist,clean,genuine,reference.faded,37,37,4,10.810811,10.25641
+aasist,clean,genuine,double.prefix,37,37,15,40.540541,38.461538
+mms,clean,genuine,quiet.prefix,37,37,14,37.837838,38.461538
+mms,clean,genuine,quiet.continued,37,37,16,43.243243,42.307692
+mms,clean,genuine,quiet.faded,37,37,15,40.540541,39.74359
+mms,clean,genuine,median.prefix,37,37,14,37.837838,38.461538
+mms,clean,genuine,median.continued,37,37,16,43.243243,42.307692
+mms,clean,genuine,median.faded,37,37,15,40.540541,39.74359
+mms,clean,genuine,reference.prefix,37,37,14,37.837838,38.461538
+mms,clean,genuine,reference.continued,37,37,16,43.243243,42.307692
+mms,clean,genuine,reference.faded,37,37,15,40.540541,39.74359
+mms,clean,genuine,double.prefix,37,37,14,37.837838,38.461538
+aasist,10dB,genuine,quiet.prefix,37,185,0,0.0,0.0
+aasist,10dB,genuine,quiet.continued,37,185,0,0.0,0.0
+aasist,10dB,genuine,quiet.faded,37,185,0,0.0,0.0
+aasist,10dB,genuine,median.prefix,37,185,46,24.864865,24.358974
+aasist,10dB,genuine,median.continued,37,185,16,8.648649,8.205128
+aasist,10dB,genuine,median.faded,37,185,2,1.081081,1.025641
+aasist,10dB,genuine,reference.prefix,37,185,156,84.324324,84.358974
+aasist,10dB,genuine,reference.continued,37,185,125,67.567568,65.384615
+aasist,10dB,genuine,reference.faded,37,185,97,52.432432,50.25641
+aasist,10dB,genuine,double.prefix,37,185,36,19.459459,18.974359
+mms,10dB,genuine,quiet.prefix,37,185,1,0.540541,0.512821
+mms,10dB,genuine,quiet.continued,37,185,0,0.0,0.0
+mms,10dB,genuine,quiet.faded,37,185,2,1.081081,1.025641
+mms,10dB,genuine,median.prefix,37,185,1,0.540541,0.512821
+mms,10dB,genuine,median.continued,37,185,0,0.0,0.0
+mms,10dB,genuine,median.faded,37,185,2,1.081081,1.025641
+mms,10dB,genuine,reference.prefix,37,185,1,0.540541,0.512821
+mms,10dB,genuine,reference.continued,37,185,0,0.0,0.0
+mms,10dB,genuine,reference.faded,37,185,2,1.081081,1.025641
+mms,10dB,genuine,double.prefix,37,185,1,0.540541,0.512821
+aasist,clean,CosyVoice 2,quiet.prefix,37,37,37,100.0,100.0
+aasist,clean,CosyVoice 2,quiet.continued,37,37,37,100.0,100.0
+aasist,clean,CosyVoice 2,quiet.faded,37,37,37,100.0,100.0
+aasist,clean,CosyVoice 2,median.prefix,37,37,35,94.594595,94.871795
+aasist,clean,CosyVoice 2,median.continued,37,37,36,97.297297,97.435897
+aasist,clean,CosyVoice 2,median.faded,37,37,36,97.297297,97.435897
+aasist,clean,CosyVoice 2,reference.prefix,37,37,35,94.594595,94.871795
+aasist,clean,CosyVoice 2,reference.continued,37,37,36,97.297297,97.435897
+aasist,clean,CosyVoice 2,reference.faded,37,37,37,100.0,100.0
+aasist,clean,CosyVoice 2,double.prefix,37,37,35,94.594595,94.871795
+mms,clean,CosyVoice 2,quiet.prefix,37,37,2,5.405405,5.128205
+mms,clean,CosyVoice 2,quiet.continued,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,quiet.faded,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,median.prefix,37,37,2,5.405405,5.128205
+mms,clean,CosyVoice 2,median.continued,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,median.faded,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,reference.prefix,37,37,2,5.405405,5.128205
+mms,clean,CosyVoice 2,reference.continued,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,reference.faded,37,37,1,2.702703,2.564103
+mms,clean,CosyVoice 2,double.prefix,37,37,2,5.405405,5.128205
+aasist,10dB,CosyVoice 2,quiet.prefix,37,185,185,100.0,100.0
+aasist,10dB,CosyVoice 2,quiet.continued,37,185,185,100.0,100.0
+aasist,10dB,CosyVoice 2,quiet.faded,37,185,185,100.0,100.0
+aasist,10dB,CosyVoice 2,median.prefix,37,185,159,85.945946,86.666667
+aasist,10dB,CosyVoice 2,median.continued,37,185,180,97.297297,97.179487
+aasist,10dB,CosyVoice 2,median.faded,37,185,185,100.0,100.0
+aasist,10dB,CosyVoice 2,reference.prefix,37,185,88,47.567568,50.25641
+aasist,10dB,CosyVoice 2,reference.continued,37,185,104,56.216216,57.179487
+aasist,10dB,CosyVoice 2,reference.faded,37,185,130,70.27027,71.794872
+aasist,10dB,CosyVoice 2,double.prefix,37,185,169,91.351351,91.794872
+mms,10dB,CosyVoice 2,quiet.prefix,37,185,178,96.216216,95.128205
+mms,10dB,CosyVoice 2,quiet.continued,37,185,181,97.837838,96.923077
+mms,10dB,CosyVoice 2,quiet.faded,37,185,178,96.216216,96.153846
+mms,10dB,CosyVoice 2,median.prefix,37,185,178,96.216216,95.128205
+mms,10dB,CosyVoice 2,median.continued,37,185,182,98.378378,97.692308
+mms,10dB,CosyVoice 2,median.faded,37,185,178,96.216216,96.153846
+mms,10dB,CosyVoice 2,reference.prefix,37,185,179,96.756757,95.641026
+mms,10dB,CosyVoice 2,reference.continued,37,185,182,98.378378,97.692308
+mms,10dB,CosyVoice 2,reference.faded,37,185,178,96.216216,96.153846
+mms,10dB,CosyVoice 2,double.prefix,37,185,178,96.216216,95.128205
+aasist,clean,F5-TTS,quiet.prefix,37,37,34,91.891892,92.307692
+aasist,clean,F5-TTS,quiet.continued,37,37,37,100.0,100.0
+aasist,clean,F5-TTS,quiet.faded,37,37,37,100.0,100.0
+aasist,clean,F5-TTS,median.prefix,37,37,32,86.486486,87.179487
+aasist,clean,F5-TTS,median.continued,37,37,34,91.891892,92.307692
+aasist,clean,F5-TTS,median.faded,37,37,35,94.594595,94.871795
+aasist,clean,F5-TTS,reference.prefix,37,37,27,72.972973,74.358974
+aasist,clean,F5-TTS,reference.continued,37,37,34,91.891892,92.307692
+aasist,clean,F5-TTS,reference.faded,37,37,35,94.594595,94.871795
+aasist,clean,F5-TTS,double.prefix,37,37,32,86.486486,87.179487
+mms,clean,F5-TTS,quiet.prefix,37,37,0,0.0,0.0
+mms,clean,F5-TTS,quiet.continued,37,37,0,0.0,0.0
+mms,clean,F5-TTS,quiet.faded,37,37,0,0.0,0.0
+mms,clean,F5-TTS,median.prefix,37,37,0,0.0,0.0
+mms,clean,F5-TTS,median.continued,37,37,0,0.0,0.0
+mms,clean,F5-TTS,median.faded,37,37,0,0.0,0.0
+mms,clean,F5-TTS,reference.prefix,37,37,0,0.0,0.0
+mms,clean,F5-TTS,reference.continued,37,37,0,0.0,0.0
+mms,clean,F5-TTS,reference.faded,37,37,0,0.0,0.0
+mms,clean,F5-TTS,double.prefix,37,37,0,0.0,0.0
+aasist,10dB,F5-TTS,quiet.prefix,37,185,185,100.0,100.0
+aasist,10dB,F5-TTS,quiet.continued,37,185,185,100.0,100.0
+aasist,10dB,F5-TTS,quiet.faded,37,185,185,100.0,100.0
+aasist,10dB,F5-TTS,median.prefix,37,185,109,58.918919,57.692308
+aasist,10dB,F5-TTS,median.continued,37,185,149,80.540541,79.230769
+aasist,10dB,F5-TTS,median.faded,37,185,179,96.756757,95.897436
+aasist,10dB,F5-TTS,reference.prefix,37,185,41,22.162162,22.051282
+aasist,10dB,F5-TTS,reference.continued,37,185,38,20.540541,20.0
+aasist,10dB,F5-TTS,reference.faded,37,185,79,42.702703,42.051282
+aasist,10dB,F5-TTS,double.prefix,37,185,128,69.189189,67.948718
+mms,10dB,F5-TTS,quiet.prefix,37,185,137,74.054054,74.102564
+mms,10dB,F5-TTS,quiet.continued,37,185,118,63.783784,62.820513
+mms,10dB,F5-TTS,quiet.faded,37,185,108,58.378378,57.948718
+mms,10dB,F5-TTS,median.prefix,37,185,138,74.594595,74.615385
+mms,10dB,F5-TTS,median.continued,37,185,118,63.783784,62.820513
+mms,10dB,F5-TTS,median.faded,37,185,109,58.918919,58.461538
+mms,10dB,F5-TTS,reference.prefix,37,185,138,74.594595,74.615385
+mms,10dB,F5-TTS,reference.continued,37,185,118,63.783784,62.820513
+mms,10dB,F5-TTS,reference.faded,37,185,109,58.918919,58.461538
+mms,10dB,F5-TTS,double.prefix,37,185,138,74.594595,74.615385
+aasist,clean,GLM-TTS,quiet.prefix,37,37,37,100.0,100.0
+aasist,clean,GLM-TTS,quiet.continued,37,37,36,97.297297,97.435897
+aasist,clean,GLM-TTS,quiet.faded,37,37,37,100.0,100.0
+aasist,clean,GLM-TTS,median.prefix,37,37,33,89.189189,89.74359
+aasist,clean,GLM-TTS,median.continued,37,37,37,100.0,100.0
+aasist,clean,GLM-TTS,median.faded,37,37,37,100.0,100.0
+aasist,clean,GLM-TTS,reference.prefix,37,37,32,86.486486,87.179487
+aasist,clean,GLM-TTS,reference.continued,37,37,36,97.297297,97.435897
+aasist,clean,GLM-TTS,reference.faded,37,37,36,97.297297,97.435897
+aasist,clean,GLM-TTS,double.prefix,37,37,32,86.486486,87.179487
+mms,clean,GLM-TTS,quiet.prefix,37,37,4,10.810811,11.538462
+mms,clean,GLM-TTS,quiet.continued,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,quiet.faded,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,median.prefix,37,37,4,10.810811,11.538462
+mms,clean,GLM-TTS,median.continued,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,median.faded,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,reference.prefix,37,37,4,10.810811,11.538462
+mms,clean,GLM-TTS,reference.continued,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,reference.faded,37,37,0,0.0,0.0
+mms,clean,GLM-TTS,double.prefix,37,37,4,10.810811,11.538462
+aasist,10dB,GLM-TTS,quiet.prefix,37,185,185,100.0,100.0
+aasist,10dB,GLM-TTS,quiet.continued,37,185,185,100.0,100.0
+aasist,10dB,GLM-TTS,quiet.faded,37,185,185,100.0,100.0
+aasist,10dB,GLM-TTS,median.prefix,37,185,155,83.783784,84.615385
+aasist,10dB,GLM-TTS,median.continued,37,185,171,92.432432,92.820513
+aasist,10dB,GLM-TTS,median.faded,37,185,185,100.0,100.0
+aasist,10dB,GLM-TTS,reference.prefix,37,185,57,30.810811,33.076923
+aasist,10dB,GLM-TTS,reference.continued,37,185,76,41.081081,42.564103
+aasist,10dB,GLM-TTS,reference.faded,37,185,89,48.108108,49.487179
+aasist,10dB,GLM-TTS,double.prefix,37,185,166,89.72973,90.25641
+mms,10dB,GLM-TTS,quiet.prefix,37,185,180,97.297297,96.923077
+mms,10dB,GLM-TTS,quiet.continued,37,185,179,96.756757,96.666667
+mms,10dB,GLM-TTS,quiet.faded,37,185,163,88.108108,87.692308
+mms,10dB,GLM-TTS,median.prefix,37,185,180,97.297297,96.923077
+mms,10dB,GLM-TTS,median.continued,37,185,179,96.756757,96.666667
+mms,10dB,GLM-TTS,median.faded,37,185,164,88.648649,88.461538
+mms,10dB,GLM-TTS,reference.prefix,37,185,180,97.297297,96.923077
+mms,10dB,GLM-TTS,reference.continued,37,185,179,96.756757,96.666667
+mms,10dB,GLM-TTS,reference.faded,37,185,164,88.648649,88.461538
+mms,10dB,GLM-TTS,double.prefix,37,185,180,97.297297,96.923077
+aasist,clean,Qwen3-TTS,quiet.prefix,37,37,37,100.0,100.0
+aasist,clean,Qwen3-TTS,quiet.continued,37,37,37,100.0,100.0
+aasist,clean,Qwen3-TTS,quiet.faded,37,37,37,100.0,100.0
+aasist,clean,Qwen3-TTS,median.prefix,37,37,32,86.486486,85.897436
+aasist,clean,Qwen3-TTS,median.continued,37,37,36,97.297297,97.435897
+aasist,clean,Qwen3-TTS,median.faded,37,37,37,100.0,100.0
+aasist,clean,Qwen3-TTS,reference.prefix,37,37,30,81.081081,80.769231
+aasist,clean,Qwen3-TTS,reference.continued,37,37,34,91.891892,92.307692
+aasist,clean,Qwen3-TTS,reference.faded,37,37,37,100.0,100.0
+aasist,clean,Qwen3-TTS,double.prefix,37,37,32,86.486486,85.897436
+mms,clean,Qwen3-TTS,quiet.prefix,37,37,26,70.27027,69.230769
+mms,clean,Qwen3-TTS,quiet.continued,37,37,19,51.351351,50.0
+mms,clean,Qwen3-TTS,quiet.faded,37,37,18,48.648649,46.153846
+mms,clean,Qwen3-TTS,median.prefix,37,37,26,70.27027,69.230769
+mms,clean,Qwen3-TTS,median.continued,37,37,19,51.351351,50.0
+mms,clean,Qwen3-TTS,median.faded,37,37,18,48.648649,46.153846
+mms,clean,Qwen3-TTS,reference.prefix,37,37,26,70.27027,69.230769
+mms,clean,Qwen3-TTS,reference.continued,37,37,19,51.351351,50.0
+mms,clean,Qwen3-TTS,reference.faded,37,37,17,45.945946,43.589744
+mms,clean,Qwen3-TTS,double.prefix,37,37,26,70.27027,69.230769
+aasist,10dB,Qwen3-TTS,quiet.prefix,37,185,185,100.0,100.0
+aasist,10dB,Qwen3-TTS,quiet.continued,37,185,185,100.0,100.0
+aasist,10dB,Qwen3-TTS,quiet.faded,37,185,185,100.0,100.0
+aasist,10dB,Qwen3-TTS,median.prefix,37,185,154,83.243243,82.307692
+aasist,10dB,Qwen3-TTS,median.continued,37,185,166,89.72973,90.25641
+aasist,10dB,Qwen3-TTS,median.faded,37,185,184,99.459459,99.230769
+aasist,10dB,Qwen3-TTS,reference.prefix,37,185,83,44.864865,45.128205
+aasist,10dB,Qwen3-TTS,reference.continued,37,185,85,45.945946,46.153846
+aasist,10dB,Qwen3-TTS,reference.faded,37,185,135,72.972973,71.794872
+aasist,10dB,Qwen3-TTS,double.prefix,37,185,164,88.648649,87.948718
+mms,10dB,Qwen3-TTS,quiet.prefix,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,quiet.continued,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,quiet.faded,37,185,184,99.459459,99.487179
+mms,10dB,Qwen3-TTS,median.prefix,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,median.continued,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,median.faded,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,reference.prefix,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,reference.continued,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,reference.faded,37,185,185,100.0,100.0
+mms,10dB,Qwen3-TTS,double.prefix,37,185,185,100.0,100.0

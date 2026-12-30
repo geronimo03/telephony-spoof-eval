@@ -1,0 +1,265 @@
+model,noise,group,contrast,start,stop,trials,newly_wrong,corrected,from_pct,to_pct,delta_pp,low_pp,high_pp,flip_pct,speakers,any_flip,fewer_errors,more_errors,score_delta,score_low,score_high,score_down,score_up,mean_abs_score_change
+aasist,clean,clones,double,quiet.prefix,double.prefix,148,0,14,98.076923,88.782051,-9.294872,-16.025641,-3.846154,9.294872,13,8,8,0,-0.039595,-0.243095,0.145669,7,6,0.672056
+aasist,clean,clones,continue,quiet.prefix,quiet.continued,148,3,1,98.076923,99.358974,1.282051,0.0,3.846154,2.564103,13,1,0,1,0.289085,0.179279,0.379844,1,12,0.543219
+aasist,clean,clones,fade,quiet.prefix,quiet.faded,148,3,0,98.076923,100.0,1.923077,0.0,5.769231,1.923077,13,1,0,1,0.641,0.552794,0.733104,0,13,0.646977
+aasist,clean,clones,median_gain,quiet.prefix,median.prefix,148,0,13,98.076923,89.423077,-8.653846,-15.384615,-3.205128,8.653846,13,7,7,0,-0.005474,-0.231964,0.199439,5,8,0.73976
+aasist,clean,clones,median_continue,median.prefix,median.continued,148,12,1,89.423077,96.794872,7.371795,1.923077,14.423077,8.653846,13,9,1,8,0.64922,0.524727,0.784608,0,13,0.925225
+aasist,clean,clones,median_fade,median.prefix,median.faded,148,13,0,89.423077,98.076923,8.653846,3.846154,15.384615,8.653846,13,8,0,8,1.108711,0.975793,1.236755,0,13,1.115584
+aasist,clean,clones,reference_continue,reference.prefix,reference.continued,148,18,2,84.294872,94.871795,10.576923,3.525641,18.589744,13.141026,13,9,1,8,0.894937,0.644781,1.139629,0,13,1.365292
+aasist,clean,clones,reference_fade,reference.prefix,reference.faded,148,21,0,84.294872,98.076923,13.782051,5.448718,23.076923,13.782051,13,7,0,7,1.617741,1.3516,1.877292,0,13,1.624812
+aasist,clean,clones,tail_content,quiet.faded,quiet.continued,148,0,1,100.0,99.358974,-0.641026,-1.923077,0.0,0.641026,13,1,1,0,-0.351916,-0.410239,-0.294327,13,0,0.51094
+aasist,clean,clones,continued_gain,quiet.continued,median.continued,148,1,5,99.358974,96.794872,-2.564103,-4.487179,-0.641026,3.846154,13,4,4,0,0.354661,0.140732,0.566182,3,10,0.726663
+aasist,clean,clones,faded_gain,quiet.faded,median.faded,148,0,3,100.0,98.076923,-1.923077,-5.128205,0.0,1.923077,13,2,2,0,0.462237,0.270573,0.645604,2,11,0.733437
+mms,clean,clones,double,quiet.prefix,double.prefix,148,0,0,21.474359,21.474359,0.0,0.0,0.0,0.0,13,0,0,0,-0.0015,-0.00402,0.001105,8,5,0.01579
+mms,clean,clones,continue,quiet.prefix,quiet.continued,148,0,12,21.474359,13.141026,-8.333333,-13.461538,-3.846154,8.333333,13,7,7,0,-1.64357,-1.845169,-1.427193,13,0,1.740104
+mms,clean,clones,fade,quiet.prefix,quiet.faded,148,3,16,21.474359,12.179487,-9.294872,-15.384615,-4.166667,13.141026,13,11,10,1,-1.729815,-2.117277,-1.360793,13,0,2.211935
+mms,clean,clones,median_gain,quiet.prefix,median.prefix,148,0,0,21.474359,21.474359,0.0,0.0,0.0,0.0,13,0,0,0,-0.001592,-0.004212,0.001111,8,5,0.016644
+mms,clean,clones,median_continue,median.prefix,median.continued,148,0,12,21.474359,13.141026,-8.333333,-13.461538,-3.846154,8.333333,13,7,7,0,-1.641933,-1.840817,-1.428598,13,0,1.737032
+mms,clean,clones,median_fade,median.prefix,median.faded,148,3,16,21.474359,12.179487,-9.294872,-15.384615,-4.166667,13.141026,13,11,10,1,-1.755221,-2.139091,-1.389543,13,0,2.222626
+mms,clean,clones,reference_continue,reference.prefix,reference.continued,148,0,12,21.474359,13.141026,-8.333333,-13.461538,-3.846154,8.333333,13,7,7,0,-1.641962,-1.840132,-1.429223,13,0,1.736637
+mms,clean,clones,reference_fade,reference.prefix,reference.faded,148,3,17,21.474359,11.538462,-9.935897,-16.025641,-4.487179,13.782051,13,11,10,1,-1.758369,-2.141742,-1.393585,13,0,2.225213
+mms,clean,clones,tail_content,quiet.faded,quiet.continued,148,8,7,12.179487,13.141026,0.961538,-2.564103,4.487179,9.935897,13,10,3,4,0.086245,-0.285631,0.451778,6,7,1.810468
+mms,clean,clones,continued_gain,quiet.continued,median.continued,148,0,0,13.141026,13.141026,0.0,0.0,0.0,0.0,13,0,0,0,4.5e-05,-0.003899,0.004218,8,5,0.015674
+mms,clean,clones,faded_gain,quiet.faded,median.faded,148,0,0,12.179487,12.179487,0.0,0.0,0.0,0.0,13,0,0,0,-0.026998,-0.034183,-0.020167,13,0,0.03556
+aasist,10dB,clones,double,quiet.prefix,double.prefix,740,0,113,100.0,84.487179,-15.512821,-21.794872,-9.423077,15.512821,13,11,11,0,-1.595579,-1.662204,-1.51761,13,0,1.595579
+aasist,10dB,clones,continue,quiet.prefix,quiet.continued,740,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.156095,0.081399,0.224877,2,11,0.414205
+aasist,10dB,clones,fade,quiet.prefix,quiet.faded,740,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.582434,0.509119,0.656133,0,13,0.582809
+aasist,10dB,clones,median_gain,quiet.prefix,median.prefix,740,0,163,100.0,77.820513,-22.179487,-28.846154,-15.384615,22.179487,13,13,13,0,-1.772945,-1.840361,-1.693699,13,0,1.772945
+aasist,10dB,clones,median_continue,median.prefix,median.continued,740,132,43,77.820513,89.871795,12.051282,6.025641,17.948718,23.717949,13,13,2,10,0.258791,0.150147,0.350166,1,12,0.623844
+aasist,10dB,clones,median_fade,median.prefix,median.faded,740,156,0,77.820513,98.782051,20.961538,14.230769,27.692308,20.961538,13,13,0,13,0.841121,0.735756,0.944662,0,13,0.841696
+aasist,10dB,clones,reference_continue,reference.prefix,reference.continued,740,94,60,37.628205,41.474359,3.846154,-2.948718,10.384615,21.025641,13,13,4,9,0.227889,0.102198,0.32118,1,12,0.606537
+aasist,10dB,clones,reference_fade,reference.prefix,reference.faded,740,167,3,37.628205,58.782051,21.153846,12.948718,29.423077,22.179487,13,13,0,13,0.672081,0.567852,0.779194,0,13,0.677148
+aasist,10dB,clones,tail_content,quiet.faded,quiet.continued,740,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.426339,-0.480109,-0.372944,13,0,0.468498
+aasist,10dB,clones,continued_gain,quiet.continued,median.continued,740,0,74,100.0,89.871795,-10.128205,-13.205128,-6.794872,10.128205,13,12,12,0,-1.670249,-1.742657,-1.585495,13,0,1.670249
+aasist,10dB,clones,faded_gain,quiet.faded,median.faded,740,0,7,100.0,98.782051,-1.217949,-2.628205,0.0,1.217949,13,3,3,0,-1.514258,-1.576965,-1.439978,13,0,1.514258
+mms,10dB,clones,double,quiet.prefix,double.prefix,740,1,0,91.538462,91.666667,0.128205,0.0,0.384615,0.128205,13,1,0,1,-0.001486,-0.004592,0.00172,7,6,0.01209
+mms,10dB,clones,continue,quiet.prefix,quiet.continued,740,16,33,91.538462,89.102564,-2.435897,-5.641026,0.769231,7.179487,13,11,7,3,-0.238479,-0.455288,0.012526,9,4,0.975295
+mms,10dB,clones,fade,quiet.prefix,quiet.faded,740,9,56,91.538462,85.320513,-6.217949,-8.782051,-3.717949,9.038462,13,11,10,0,-0.734023,-0.914929,-0.585481,13,0,1.114201
+mms,10dB,clones,median_gain,quiet.prefix,median.prefix,740,1,0,91.538462,91.666667,0.128205,0.0,0.384615,0.128205,13,1,0,1,-0.001585,-0.004847,0.001778,7,6,0.012712
+mms,10dB,clones,median_continue,median.prefix,median.continued,740,17,34,91.666667,89.294872,-2.371795,-5.320513,0.641026,7.5,13,11,8,3,-0.238726,-0.454863,0.012367,9,4,0.974191
+mms,10dB,clones,median_fade,median.prefix,median.faded,740,9,54,91.666667,85.769231,-5.897436,-8.589744,-3.269231,8.717949,13,11,10,1,-0.739297,-0.919543,-0.589989,13,0,1.117679
+mms,10dB,clones,reference_continue,reference.prefix,reference.continued,740,16,34,91.794872,89.294872,-2.5,-5.320513,0.384615,7.371795,13,11,8,3,-0.238866,-0.454989,0.012341,9,4,0.974158
+mms,10dB,clones,reference_fade,reference.prefix,reference.faded,740,9,55,91.794872,85.769231,-6.025641,-8.653846,-3.333333,8.846154,13,11,10,1,-0.740405,-0.920513,-0.59087,13,0,1.118409
+mms,10dB,clones,tail_content,quiet.faded,quiet.continued,740,53,23,85.320513,89.102564,3.782051,-0.961538,8.141026,10.705128,13,11,3,8,0.495544,0.232545,0.780099,2,11,1.371321
+mms,10dB,clones,continued_gain,quiet.continued,median.continued,740,1,0,89.102564,89.294872,0.192308,0.0,0.576923,0.192308,13,1,0,1,-0.001831,-0.004943,0.001452,8,5,0.014037
+mms,10dB,clones,faded_gain,quiet.faded,median.faded,740,3,0,85.320513,85.769231,0.448718,0.0,0.961538,0.448718,13,3,0,3,-0.006859,-0.015542,0.001705,8,5,0.026204
+aasist,clean,genuine,double,quiet.prefix,double.prefix,37,15,0,0.0,38.461538,38.461538,20.512821,56.410256,38.461538,13,9,0,9,-1.047387,-1.229777,-0.839358,13,0,1.150581
+aasist,clean,genuine,continue,quiet.prefix,quiet.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.590403,0.369353,0.819987,1,12,0.669293
+aasist,clean,genuine,fade,quiet.prefix,quiet.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.865238,0.729956,1.008983,0,13,0.865238
+aasist,clean,genuine,median_gain,quiet.prefix,median.prefix,37,16,0,0.0,41.025641,41.025641,25.641026,56.410256,41.025641,13,10,0,10,-1.154729,-1.363744,-0.921119,13,0,1.280471
+aasist,clean,genuine,median_continue,median.prefix,median.continued,37,0,12,41.025641,10.25641,-30.769231,-43.589744,-17.948718,30.769231,13,9,9,0,0.906834,0.556162,1.247014,1,12,1.086925
+aasist,clean,genuine,median_fade,median.prefix,median.faded,37,0,14,41.025641,5.128205,-35.897436,-51.282051,-20.512821,35.897436,13,9,9,0,1.626857,1.460883,1.799348,0,13,1.626857
+aasist,clean,genuine,reference_continue,reference.prefix,reference.continued,37,5,12,56.410256,35.897436,-20.512821,-43.589744,5.128205,46.153846,13,10,7,2,1.042458,0.562008,1.517836,1,12,1.386864
+aasist,clean,genuine,reference_fade,reference.prefix,reference.faded,37,0,17,56.410256,10.25641,-46.153846,-66.666667,-25.641026,46.153846,13,9,9,0,1.983752,1.647724,2.364194,0,13,1.984537
+aasist,clean,genuine,tail_content,quiet.faded,quiet.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.274834,-0.427301,-0.120306,10,3,0.424874
+aasist,clean,genuine,continued_gain,quiet.continued,median.continued,37,4,0,0.0,10.25641,10.25641,0.0,23.076923,10.25641,13,3,0,3,-0.838298,-1.148508,-0.533091,12,1,1.017091
+aasist,clean,genuine,faded_gain,quiet.faded,median.faded,37,2,0,0.0,5.128205,5.128205,0.0,12.820513,5.128205,13,2,0,2,-0.39311,-0.622622,-0.170306,12,1,0.687061
+mms,clean,genuine,double,quiet.prefix,double.prefix,37,0,0,38.461538,38.461538,0.0,0.0,0.0,0.0,13,0,0,0,-0.005454,-0.012305,0.001066,9,4,0.015419
+mms,clean,genuine,continue,quiet.prefix,quiet.continued,37,4,2,38.461538,42.307692,3.846154,-8.974359,17.948718,16.666667,13,4,1,2,-0.300745,-0.762587,0.22033,10,3,1.14634
+mms,clean,genuine,fade,quiet.prefix,quiet.faded,37,6,5,38.461538,39.74359,1.282051,-17.948718,23.076923,29.487179,13,9,5,4,-0.899095,-1.850282,0.017513,8,5,2.314617
+mms,clean,genuine,median_gain,quiet.prefix,median.prefix,37,0,0,38.461538,38.461538,0.0,0.0,0.0,0.0,13,0,0,0,-0.00581,-0.013006,0.001031,9,4,0.016163
+mms,clean,genuine,median_continue,median.prefix,median.continued,37,4,2,38.461538,42.307692,3.846154,-8.974359,17.948718,16.666667,13,4,1,2,-0.30607,-0.766015,0.215267,10,3,1.144514
+mms,clean,genuine,median_fade,median.prefix,median.faded,37,6,5,38.461538,39.74359,1.282051,-17.948718,23.076923,29.487179,13,9,5,4,-0.92838,-1.875063,-0.017472,8,5,2.309204
+mms,clean,genuine,reference_continue,reference.prefix,reference.continued,37,4,2,38.461538,42.307692,3.846154,-8.974359,17.948718,16.666667,13,4,1,2,-0.306928,-0.766959,0.214321,10,3,1.143888
+mms,clean,genuine,reference_fade,reference.prefix,reference.faded,37,6,5,38.461538,39.74359,1.282051,-17.948718,23.076923,29.487179,13,9,5,4,-0.933821,-1.879815,-0.022985,8,5,2.308586
+mms,clean,genuine,tail_content,quiet.faded,quiet.continued,37,7,6,39.74359,42.307692,2.564103,-20.512821,23.076923,35.897436,13,11,4,7,0.598349,-0.292543,1.580385,7,6,2.365561
+mms,clean,genuine,continued_gain,quiet.continued,median.continued,37,0,0,42.307692,42.307692,0.0,0.0,0.0,0.0,13,0,0,0,-0.011134,-0.017388,-0.005103,11,2,0.020099
+mms,clean,genuine,faded_gain,quiet.faded,median.faded,37,0,0,39.74359,39.74359,0.0,0.0,0.0,0.0,13,0,0,0,-0.035095,-0.04524,-0.023604,12,1,0.043121
+aasist,10dB,genuine,double,quiet.prefix,double.prefix,185,36,0,0.0,18.974359,18.974359,9.74359,29.230769,18.974359,13,8,0,8,-1.591283,-1.671827,-1.497145,13,0,1.591283
+aasist,10dB,genuine,continue,quiet.prefix,quiet.continued,185,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.30862,0.149546,0.480254,2,11,0.416646
+aasist,10dB,genuine,fade,quiet.prefix,quiet.faded,185,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.652823,0.552818,0.756826,0,13,0.654781
+aasist,10dB,genuine,median_gain,quiet.prefix,median.prefix,185,46,0,0.0,24.358974,24.358974,13.589744,36.153846,24.358974,13,10,0,10,-1.754771,-1.839661,-1.654717,13,0,1.754771
+aasist,10dB,genuine,median_continue,median.prefix,median.continued,185,10,40,24.358974,8.205128,-16.153846,-30.0,-3.076923,26.410256,13,10,8,1,0.41182,0.199387,0.639492,1,12,0.571567
+aasist,10dB,genuine,median_fade,median.prefix,median.faded,185,0,44,24.358974,1.025641,-23.333333,-35.384615,-12.307692,23.333333,13,10,10,0,0.82455,0.719242,0.941312,0,13,0.825503
+aasist,10dB,genuine,reference_continue,reference.prefix,reference.continued,185,5,36,84.358974,65.384615,-18.974359,-31.538462,-8.461538,24.102564,13,10,9,0,0.345284,0.147518,0.546382,4,9,0.532892
+aasist,10dB,genuine,reference_fade,reference.prefix,reference.faded,185,0,59,84.358974,50.25641,-34.102564,-49.230769,-19.74359,34.102564,13,11,11,0,0.611284,0.525489,0.707018,0,13,0.614964
+aasist,10dB,genuine,tail_content,quiet.faded,quiet.continued,185,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.344203,-0.471027,-0.219061,13,0,0.385696
+aasist,10dB,genuine,continued_gain,quiet.continued,median.continued,185,16,0,0.0,8.205128,8.205128,1.025641,15.897436,8.205128,13,4,0,4,-1.651572,-1.764137,-1.533385,13,0,1.651572
+aasist,10dB,genuine,faded_gain,quiet.faded,median.faded,185,2,0,0.0,1.025641,1.025641,0.0,3.076923,1.025641,13,1,0,1,-1.583045,-1.672521,-1.488658,13,0,1.583045
+mms,10dB,genuine,double,quiet.prefix,double.prefix,185,0,0,0.512821,0.512821,0.0,0.0,0.0,0.0,13,0,0,0,-0.001028,-0.004659,0.002263,8,5,0.008622
+mms,10dB,genuine,continue,quiet.prefix,quiet.continued,185,0,1,0.512821,0.0,-0.512821,-1.538462,0.0,0.512821,13,1,1,0,0.292194,0.058595,0.561805,4,9,0.587661
+mms,10dB,genuine,fade,quiet.prefix,quiet.faded,185,2,1,0.512821,1.025641,0.512821,0.0,1.538462,1.538462,13,2,0,1,-0.592469,-0.941152,-0.316173,12,1,0.823362
+mms,10dB,genuine,median_gain,quiet.prefix,median.prefix,185,0,0,0.512821,0.512821,0.0,0.0,0.0,0.0,13,0,0,0,-0.001089,-0.004913,0.002374,8,5,0.009034
+mms,10dB,genuine,median_continue,median.prefix,median.continued,185,0,1,0.512821,0.0,-0.512821,-1.538462,0.0,0.512821,13,1,1,0,0.290322,0.056895,0.561231,4,9,0.58753
+mms,10dB,genuine,median_fade,median.prefix,median.faded,185,2,1,0.512821,1.025641,0.512821,0.0,1.538462,1.538462,13,2,0,1,-0.60469,-0.952453,-0.326911,12,1,0.832418
+mms,10dB,genuine,reference_continue,reference.prefix,reference.continued,185,0,1,0.512821,0.0,-0.512821,-1.538462,0.0,0.512821,13,1,1,0,0.289997,0.056564,0.561163,4,9,0.587563
+mms,10dB,genuine,reference_fade,reference.prefix,reference.faded,185,2,1,0.512821,1.025641,0.512821,0.0,1.538462,1.538462,13,2,0,1,-0.607064,-0.955178,-0.329618,12,1,0.834232
+mms,10dB,genuine,tail_content,quiet.faded,quiet.continued,185,0,2,1.025641,0.0,-1.025641,-2.564103,0.0,1.025641,13,2,2,0,0.884663,0.523779,1.369995,0,13,1.013285
+mms,10dB,genuine,continued_gain,quiet.continued,median.continued,185,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.00296,-0.005853,-0.00029,10,3,0.009496
+mms,10dB,genuine,faded_gain,quiet.faded,median.faded,185,0,0,1.025641,1.025641,0.0,0.0,0.0,0.0,13,0,0,0,-0.013309,-0.019023,-0.007025,10,3,0.020487
+aasist,clean,CosyVoice 2,double,quiet.prefix,double.prefix,37,0,2,100.0,94.871795,-5.128205,-12.820513,0.0,5.128205,13,2,2,0,0.117672,-0.180327,0.387483,4,9,0.671134
+aasist,clean,CosyVoice 2,continue,quiet.prefix,quiet.continued,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.343074,0.190684,0.507762,2,11,0.45175
+aasist,clean,CosyVoice 2,fade,quiet.prefix,quiet.faded,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.539768,0.426596,0.645125,0,13,0.54598
+aasist,clean,CosyVoice 2,median_gain,quiet.prefix,median.prefix,37,0,2,100.0,94.871795,-5.128205,-12.820513,0.0,5.128205,13,2,2,0,0.159276,-0.172585,0.460139,4,9,0.762029
+aasist,clean,CosyVoice 2,median_continue,median.prefix,median.continued,37,1,0,94.871795,97.435897,2.564103,0.0,7.692308,2.564103,13,1,0,1,0.734039,0.428122,1.037704,2,11,0.88601
+aasist,clean,CosyVoice 2,median_fade,median.prefix,median.faded,37,1,0,94.871795,97.435897,2.564103,0.0,7.692308,2.564103,13,1,0,1,0.975189,0.736948,1.200885,0,13,0.986316
+aasist,clean,CosyVoice 2,reference_continue,reference.prefix,reference.continued,37,1,0,94.871795,97.435897,2.564103,0.0,7.692308,2.564103,13,1,0,1,0.891719,0.484617,1.288732,2,11,1.190965
+aasist,clean,CosyVoice 2,reference_fade,reference.prefix,reference.faded,37,2,0,94.871795,100.0,5.128205,0.0,12.820513,5.128205,13,2,0,2,1.293657,0.93205,1.650979,0,13,1.302817
+aasist,clean,CosyVoice 2,tail_content,quiet.faded,quiet.continued,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.196694,-0.292497,-0.076802,12,1,0.362544
+aasist,clean,CosyVoice 2,continued_gain,quiet.continued,median.continued,37,0,1,100.0,97.435897,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,0.550241,0.227297,0.864928,2,11,0.821524
+aasist,clean,CosyVoice 2,faded_gain,quiet.faded,median.faded,37,0,1,100.0,97.435897,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,0.594697,0.352242,0.812611,2,11,0.78687
+mms,clean,CosyVoice 2,double,quiet.prefix,double.prefix,37,0,0,5.128205,5.128205,0.0,0.0,0.0,0.0,13,0,0,0,-0.006876,-0.011615,-0.002324,9,4,0.011614
+mms,clean,CosyVoice 2,continue,quiet.prefix,quiet.continued,37,0,1,5.128205,2.564103,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,-2.081628,-2.5297,-1.582492,12,1,2.21142
+mms,clean,CosyVoice 2,fade,quiet.prefix,quiet.faded,37,1,2,5.128205,2.564103,-2.564103,-10.25641,5.128205,7.692308,13,3,2,1,-1.592986,-2.17212,-1.070493,13,0,1.963407
+mms,clean,CosyVoice 2,median_gain,quiet.prefix,median.prefix,37,0,0,5.128205,5.128205,0.0,0.0,0.0,0.0,13,0,0,0,-0.007241,-0.012202,-0.002422,9,4,0.012251
+mms,clean,CosyVoice 2,median_continue,median.prefix,median.continued,37,0,1,5.128205,2.564103,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,-2.070814,-2.518568,-1.57347,13,0,2.200595
+mms,clean,CosyVoice 2,median_fade,median.prefix,median.faded,37,1,2,5.128205,2.564103,-2.564103,-10.25641,5.128205,7.692308,13,3,2,1,-1.613891,-2.188437,-1.094335,13,0,1.971957
+mms,clean,CosyVoice 2,reference_continue,reference.prefix,reference.continued,37,0,1,5.128205,2.564103,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,-2.070482,-2.517412,-1.574659,13,0,2.199834
+mms,clean,CosyVoice 2,reference_fade,reference.prefix,reference.faded,37,1,2,5.128205,2.564103,-2.564103,-10.25641,5.128205,7.692308,13,3,2,1,-1.616393,-2.191018,-1.096063,13,0,1.973457
+mms,clean,CosyVoice 2,tail_content,quiet.faded,quiet.continued,37,1,1,2.564103,2.564103,0.0,-7.692308,7.692308,5.128205,13,2,1,1,-0.488643,-0.981844,0.001949,10,3,1.939019
+mms,clean,CosyVoice 2,continued_gain,quiet.continued,median.continued,37,0,0,2.564103,2.564103,0.0,0.0,0.0,0.0,13,0,0,0,0.003573,-0.003401,0.010575,6,7,0.012466
+mms,clean,CosyVoice 2,faded_gain,quiet.faded,median.faded,37,0,0,2.564103,2.564103,0.0,0.0,0.0,0.0,13,0,0,0,-0.028146,-0.041823,-0.017133,13,0,0.033399
+aasist,10dB,CosyVoice 2,double,quiet.prefix,double.prefix,185,0,16,100.0,91.794872,-8.205128,-15.897436,-2.051282,8.205128,13,5,5,0,-1.508088,-1.637841,-1.367601,13,0,1.508088
+aasist,10dB,CosyVoice 2,continue,quiet.prefix,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.190253,0.051587,0.316731,3,10,0.358019
+aasist,10dB,CosyVoice 2,fade,quiet.prefix,quiet.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.51652,0.416864,0.615282,0,13,0.517223
+aasist,10dB,CosyVoice 2,median_gain,quiet.prefix,median.prefix,185,0,26,100.0,86.666667,-13.333333,-23.076923,-4.615385,13.333333,13,6,6,0,-1.675473,-1.814335,-1.52772,13,0,1.675473
+aasist,10dB,CosyVoice 2,median_continue,median.prefix,median.continued,185,24,3,86.666667,97.179487,10.512821,2.820513,18.717949,14.102564,13,7,1,6,0.304028,0.02546,0.522563,1,12,0.573101
+aasist,10dB,CosyVoice 2,median_fade,median.prefix,median.faded,185,26,0,86.666667,100.0,13.333333,4.615385,23.076923,13.333333,13,6,0,6,0.789298,0.623022,0.952934,0,13,0.790492
+aasist,10dB,CosyVoice 2,reference_continue,reference.prefix,reference.continued,185,28,12,50.25641,57.179487,6.923077,-5.897436,18.461538,21.794872,13,10,3,7,0.234977,-0.083793,0.472269,2,11,0.577911
+aasist,10dB,CosyVoice 2,reference_fade,reference.prefix,reference.faded,185,42,0,50.25641,71.794872,21.538462,12.820513,30.25641,21.538462,13,10,0,10,0.650731,0.507416,0.816106,0,13,0.650738
+aasist,10dB,CosyVoice 2,tail_content,quiet.faded,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.326268,-0.394483,-0.257525,13,0,0.375923
+aasist,10dB,CosyVoice 2,continued_gain,quiet.continued,median.continued,185,0,5,100.0,97.179487,-2.820513,-5.897436,0.0,2.820513,13,3,3,0,-1.561698,-1.666824,-1.44619,13,0,1.561698
+aasist,10dB,CosyVoice 2,faded_gain,quiet.faded,median.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.402695,-1.508644,-1.288097,13,0,1.402695
+mms,10dB,CosyVoice 2,double,quiet.prefix,double.prefix,185,0,0,95.128205,95.128205,0.0,0.0,0.0,0.0,13,0,0,0,-0.001234,-0.004881,0.00222,8,5,0.011118
+mms,10dB,CosyVoice 2,continue,quiet.prefix,quiet.continued,185,3,0,95.128205,96.923077,1.794872,0.0,4.615385,1.794872,13,2,0,2,-0.091915,-0.43398,0.263905,8,5,0.869155
+mms,10dB,CosyVoice 2,fade,quiet.prefix,quiet.faded,185,4,4,95.128205,96.153846,1.025641,-4.615385,8.717949,5.128205,13,3,2,1,-0.294391,-0.590594,0.015179,9,4,0.965503
+mms,10dB,CosyVoice 2,median_gain,quiet.prefix,median.prefix,185,0,0,95.128205,95.128205,0.0,0.0,0.0,0.0,13,0,0,0,-0.001304,-0.005143,0.002328,8,5,0.011682
+mms,10dB,CosyVoice 2,median_continue,median.prefix,median.continued,185,4,0,95.128205,97.692308,2.564103,0.0,5.384615,2.564103,13,3,0,3,-0.092781,-0.434312,0.262859,8,5,0.866069
+mms,10dB,CosyVoice 2,median_fade,median.prefix,median.faded,185,4,4,95.128205,96.153846,1.025641,-4.615385,8.717949,5.128205,13,3,2,1,-0.303779,-0.602404,0.007472,9,4,0.970741
+mms,10dB,CosyVoice 2,reference_continue,reference.prefix,reference.continued,185,3,0,95.641026,97.692308,2.051282,0.0,4.358974,2.051282,13,3,0,3,-0.093089,-0.434446,0.262269,8,5,0.866344
+mms,10dB,CosyVoice 2,reference_fade,reference.prefix,reference.faded,185,4,5,95.641026,96.153846,0.512821,-6.153846,8.717949,5.641026,13,3,2,1,-0.305634,-0.604904,0.006482,9,4,0.971727
+mms,10dB,CosyVoice 2,tail_content,quiet.faded,quiet.continued,185,7,4,96.153846,96.923077,0.769231,-7.948718,8.717949,6.923077,13,4,1,3,0.202476,-0.286716,0.680055,3,10,1.274684
+mms,10dB,CosyVoice 2,continued_gain,quiet.continued,median.continued,185,1,0,96.923077,97.692308,0.769231,0.0,2.307692,0.769231,13,1,0,1,-0.002171,-0.008502,0.003281,7,6,0.014456
+mms,10dB,CosyVoice 2,faded_gain,quiet.faded,median.faded,185,0,0,96.153846,96.153846,0.0,0.0,0.0,0.0,13,0,0,0,-0.010692,-0.019843,-0.001736,8,5,0.023269
+aasist,clean,F5-TTS,double,quiet.prefix,double.prefix,37,0,2,92.307692,87.179487,-5.128205,-12.820513,0.0,5.128205,13,2,2,0,-0.331648,-0.570815,-0.107388,8,5,0.618156
+aasist,clean,F5-TTS,continue,quiet.prefix,quiet.continued,37,3,0,92.307692,100.0,7.692308,0.0,23.076923,7.692308,13,1,0,1,0.403828,0.160748,0.656395,3,10,0.611098
+aasist,clean,F5-TTS,fade,quiet.prefix,quiet.faded,37,3,0,92.307692,100.0,7.692308,0.0,23.076923,7.692308,13,1,0,1,0.824513,0.696128,0.966009,0,13,0.824513
+aasist,clean,F5-TTS,median_gain,quiet.prefix,median.prefix,37,0,2,92.307692,87.179487,-5.128205,-12.820513,0.0,5.128205,13,2,2,0,-0.309433,-0.567074,-0.061804,8,5,0.659024
+aasist,clean,F5-TTS,median_continue,median.prefix,median.continued,37,2,0,87.179487,92.307692,5.128205,0.0,12.820513,5.128205,13,2,0,2,0.679212,0.346686,1.032199,3,10,1.001661
+aasist,clean,F5-TTS,median_fade,median.prefix,median.faded,37,3,0,87.179487,94.871795,7.692308,0.0,15.384615,7.692308,13,3,0,3,1.270726,1.129072,1.419986,0,13,1.287093
+aasist,clean,F5-TTS,reference_continue,reference.prefix,reference.continued,37,7,0,74.358974,92.307692,17.948718,7.692308,30.769231,17.948718,13,6,0,6,1.085835,0.544289,1.643512,2,11,1.587825
+aasist,clean,F5-TTS,reference_fade,reference.prefix,reference.faded,37,8,0,74.358974,94.871795,20.512821,7.692308,33.333333,20.512821,13,6,0,6,2.048858,1.72676,2.370468,0,13,2.067983
+aasist,clean,F5-TTS,tail_content,quiet.faded,quiet.continued,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.420684,-0.603064,-0.220405,11,2,0.615691
+aasist,clean,F5-TTS,continued_gain,quiet.continued,median.continued,37,0,3,100.0,92.307692,-7.692308,-20.512821,0.0,7.692308,13,2,2,0,-0.034049,-0.317535,0.242187,7,6,0.567349
+aasist,clean,F5-TTS,faded_gain,quiet.faded,median.faded,37,0,2,100.0,94.871795,-5.128205,-15.384615,0.0,5.128205,13,1,1,0,0.136781,-0.116216,0.385285,3,10,0.612905
+mms,clean,F5-TTS,double,quiet.prefix,double.prefix,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.015278,0.008176,0.022851,2,11,0.019544
+mms,clean,F5-TTS,continue,quiet.prefix,quiet.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.859533,-2.437752,-1.39579,13,0,1.859533
+mms,clean,F5-TTS,fade,quiet.prefix,quiet.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.009411,-1.771995,-0.198844,10,3,1.8698
+mms,clean,F5-TTS,median_gain,quiet.prefix,median.prefix,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.016142,0.00868,0.024094,2,11,0.020574
+mms,clean,F5-TTS,median_continue,median.prefix,median.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.866539,-2.442225,-1.402353,13,0,1.866539
+mms,clean,F5-TTS,median_fade,median.prefix,median.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.029279,-1.784056,-0.226503,10,3,1.863765
+mms,clean,F5-TTS,reference_continue,reference.prefix,reference.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.867607,-2.442215,-1.40339,13,0,1.867607
+mms,clean,F5-TTS,reference_fade,reference.prefix,reference.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.032285,-1.786198,-0.231144,10,3,1.86199
+mms,clean,F5-TTS,tail_content,quiet.faded,quiet.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.850122,-1.684272,-0.112355,6,7,1.396123
+mms,clean,F5-TTS,continued_gain,quiet.continued,median.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.009136,0.004584,0.013819,2,11,0.011165
+mms,clean,F5-TTS,faded_gain,quiet.faded,median.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.003726,-0.01089,0.003637,8,5,0.017016
+aasist,10dB,F5-TTS,double,quiet.prefix,double.prefix,185,0,57,100.0,67.948718,-32.051282,-49.230769,-16.923077,32.051282,13,10,10,0,-1.743085,-1.89709,-1.604836,13,0,1.743085
+aasist,10dB,F5-TTS,continue,quiet.prefix,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.217407,0.030742,0.408881,4,9,0.432861
+aasist,10dB,F5-TTS,fade,quiet.prefix,quiet.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.704337,0.60416,0.818164,0,13,0.704337
+aasist,10dB,F5-TTS,median_gain,quiet.prefix,median.prefix,185,0,76,100.0,57.692308,-42.307692,-59.230769,-26.923077,42.307692,13,13,13,0,-1.922522,-2.080559,-1.779087,13,0,1.922522
+aasist,10dB,F5-TTS,median_continue,median.prefix,median.continued,185,53,13,57.692308,79.230769,21.538462,2.564103,42.051282,36.923077,13,13,3,9,0.298579,0.030946,0.566821,3,10,0.671037
+aasist,10dB,F5-TTS,median_fade,median.prefix,median.faded,185,70,0,57.692308,95.897436,38.205128,25.128205,53.076923,38.205128,13,13,0,13,0.964406,0.82076,1.124129,0,13,0.964406
+aasist,10dB,F5-TTS,reference_continue,reference.prefix,reference.continued,185,12,15,22.051282,20.0,-2.051282,-13.333333,8.205128,15.384615,13,10,4,5,0.271627,0.018525,0.521744,3,10,0.605194
+aasist,10dB,F5-TTS,reference_fade,reference.prefix,reference.faded,185,38,0,22.051282,42.051282,20.0,10.0,31.282051,20.0,13,9,0,9,0.734499,0.599086,0.887075,0,13,0.735024
+aasist,10dB,F5-TTS,tail_content,quiet.faded,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.48693,-0.621526,-0.358425,13,0,0.507043
+aasist,10dB,F5-TTS,continued_gain,quiet.continued,median.continued,185,0,36,100.0,79.230769,-20.769231,-32.307692,-10.25641,20.769231,13,10,10,0,-1.84135,-1.967456,-1.72619,13,0,1.84135
+aasist,10dB,F5-TTS,faded_gain,quiet.faded,median.faded,185,0,6,100.0,95.897436,-4.102564,-9.487179,0.0,4.102564,13,3,3,0,-1.662454,-1.818534,-1.534677,13,0,1.662454
+mms,10dB,F5-TTS,double,quiet.prefix,double.prefix,185,1,0,74.102564,74.615385,0.512821,0.0,1.538462,0.512821,13,1,0,1,-0.00063,-0.006351,0.004851,6,7,0.016527
+mms,10dB,F5-TTS,continue,quiet.prefix,quiet.continued,185,9,28,74.102564,62.820513,-11.282051,-21.282051,-1.794872,21.538462,13,11,8,2,-1.024132,-1.526197,-0.513608,11,2,1.582556
+mms,10dB,F5-TTS,fade,quiet.prefix,quiet.faded,185,5,34,74.102564,57.948718,-16.153846,-23.589744,-8.461538,21.282051,13,11,9,1,-1.253868,-1.65356,-0.8884,13,0,1.576234
+mms,10dB,F5-TTS,median_gain,quiet.prefix,median.prefix,185,1,0,74.102564,74.615385,0.512821,0.0,1.538462,0.512821,13,1,0,1,-0.000685,-0.006704,0.005067,6,7,0.017396
+mms,10dB,F5-TTS,median_continue,median.prefix,median.continued,185,9,29,74.615385,62.820513,-11.794872,-21.794872,-2.307692,22.051282,13,11,9,2,-1.027508,-1.528614,-0.518578,11,2,1.582609
+mms,10dB,F5-TTS,median_fade,median.prefix,median.faded,185,5,34,74.615385,58.461538,-16.153846,-24.358974,-7.692308,21.282051,13,11,9,2,-1.259079,-1.659442,-0.896384,13,0,1.57947
+mms,10dB,F5-TTS,reference_continue,reference.prefix,reference.continued,185,9,29,74.615385,62.820513,-11.794872,-21.794872,-2.307692,22.051282,13,11,9,2,-1.02808,-1.529341,-0.518784,11,2,1.582694
+mms,10dB,F5-TTS,reference_fade,reference.prefix,reference.faded,185,5,34,74.615385,58.461538,-16.153846,-24.358974,-7.692308,21.282051,13,11,9,2,-1.260518,-1.660234,-0.898565,13,0,1.580322
+mms,10dB,F5-TTS,tail_content,quiet.faded,quiet.continued,185,29,19,57.948718,62.820513,4.871795,-6.410256,14.871795,26.410256,13,11,3,8,0.229737,-0.341748,0.81597,6,7,1.789252
+mms,10dB,F5-TTS,continued_gain,quiet.continued,median.continued,185,0,0,62.820513,62.820513,0.0,0.0,0.0,0.0,13,0,0,0,-0.004061,-0.010225,0.003149,10,3,0.021303
+mms,10dB,F5-TTS,faded_gain,quiet.faded,median.faded,185,1,0,57.948718,58.461538,0.512821,0.0,1.538462,0.512821,13,1,0,1,-0.005895,-0.021966,0.009032,7,6,0.034987
+aasist,clean,GLM-TTS,double,quiet.prefix,double.prefix,37,0,5,100.0,87.179487,-12.820513,-20.512821,-5.128205,12.820513,13,5,5,0,-0.08526,-0.350289,0.147381,7,6,0.64495
+aasist,clean,GLM-TTS,continue,quiet.prefix,quiet.continued,37,0,1,100.0,97.435897,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,0.175193,-0.107995,0.416647,4,9,0.590646
+aasist,clean,GLM-TTS,fade,quiet.prefix,quiet.faded,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.569456,0.438552,0.677735,0,13,0.578852
+aasist,clean,GLM-TTS,median_gain,quiet.prefix,median.prefix,37,0,4,100.0,89.74359,-10.25641,-17.948718,-2.564103,10.25641,13,4,4,0,-0.079166,-0.380731,0.175608,5,8,0.70453
+aasist,clean,GLM-TTS,median_continue,median.prefix,median.continued,37,4,0,89.74359,100.0,10.25641,2.564103,17.948718,10.25641,13,4,0,4,0.56714,0.292742,0.831648,2,11,0.850121
+aasist,clean,GLM-TTS,median_fade,median.prefix,median.faded,37,4,0,89.74359,100.0,10.25641,2.564103,17.948718,10.25641,13,4,0,4,1.081743,0.881934,1.262295,0,13,1.081743
+aasist,clean,GLM-TTS,reference_continue,reference.prefix,reference.continued,37,4,0,87.179487,97.435897,10.25641,0.0,23.076923,10.25641,13,3,0,3,0.856851,0.388888,1.312355,3,10,1.395174
+aasist,clean,GLM-TTS,reference_fade,reference.prefix,reference.faded,37,4,0,87.179487,97.435897,10.25641,2.564103,17.948718,10.25641,13,4,0,4,1.543275,1.171797,1.876638,0,13,1.543275
+aasist,clean,GLM-TTS,tail_content,quiet.faded,quiet.continued,37,0,1,100.0,97.435897,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,-0.394263,-0.594343,-0.221252,11,2,0.535295
+aasist,clean,GLM-TTS,continued_gain,quiet.continued,median.continued,37,1,0,97.435897,100.0,2.564103,0.0,7.692308,2.564103,13,1,0,1,0.31278,-0.006368,0.651538,3,10,0.680739
+aasist,clean,GLM-TTS,faded_gain,quiet.faded,median.faded,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.433121,0.177913,0.661831,2,11,0.696606
+mms,clean,GLM-TTS,double,quiet.prefix,double.prefix,37,0,0,11.538462,11.538462,0.0,0.0,0.0,0.0,13,0,0,0,-0.006,-0.0129,0.000935,9,4,0.01425
+mms,clean,GLM-TTS,continue,quiet.prefix,quiet.continued,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-1.74387,-2.210964,-1.354161,13,0,1.758119
+mms,clean,GLM-TTS,fade,quiet.prefix,quiet.faded,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-2.359298,-2.869101,-1.816288,13,0,2.561809
+mms,clean,GLM-TTS,median_gain,quiet.prefix,median.prefix,37,0,0,11.538462,11.538462,0.0,0.0,0.0,0.0,13,0,0,0,-0.006412,-0.013675,0.000914,9,4,0.015042
+mms,clean,GLM-TTS,median_continue,median.prefix,median.continued,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-1.738173,-2.205279,-1.349393,13,0,1.753018
+mms,clean,GLM-TTS,median_fade,median.prefix,median.faded,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-2.38141,-2.894456,-1.837733,13,0,2.569607
+mms,clean,GLM-TTS,reference_continue,reference.prefix,reference.continued,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-1.737485,-2.204661,-1.348401,13,0,1.752443
+mms,clean,GLM-TTS,reference_fade,reference.prefix,reference.faded,37,0,4,11.538462,0.0,-11.538462,-21.794872,-2.564103,11.538462,13,4,4,0,-2.383446,-2.894526,-1.84243,13,0,2.574265
+mms,clean,GLM-TTS,tail_content,quiet.faded,quiet.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,0.615428,0.065038,1.107307,3,10,1.601202
+mms,clean,GLM-TTS,continued_gain,quiet.continued,median.continued,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.000716,-0.006445,0.004986,6,7,0.012835
+mms,clean,GLM-TTS,faded_gain,quiet.faded,median.faded,37,0,0,0.0,0.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.028524,-0.040173,-0.017782,12,1,0.03343
+aasist,10dB,GLM-TTS,double,quiet.prefix,double.prefix,185,0,19,100.0,90.25641,-9.74359,-16.410256,-3.589744,9.74359,13,6,6,0,-1.625926,-1.728414,-1.509361,13,0,1.625926
+aasist,10dB,GLM-TTS,continue,quiet.prefix,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.124973,-0.088788,0.304082,4,9,0.476505
+aasist,10dB,GLM-TTS,fade,quiet.prefix,quiet.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.557895,0.455033,0.647875,0,13,0.55869
+aasist,10dB,GLM-TTS,median_gain,quiet.prefix,median.prefix,185,0,30,100.0,84.615385,-15.384615,-24.102564,-7.179487,15.384615,13,7,7,0,-1.805363,-1.908671,-1.688175,13,0,1.805363
+aasist,10dB,GLM-TTS,median_continue,median.prefix,median.continued,185,28,12,84.615385,92.820513,8.205128,-1.025641,17.435897,20.512821,13,8,2,6,0.262711,0.069753,0.443138,4,9,0.635996
+aasist,10dB,GLM-TTS,median_fade,median.prefix,median.faded,185,30,0,84.615385,100.0,15.384615,7.179487,24.102564,15.384615,13,7,0,7,0.796915,0.642702,0.950999,0,13,0.798021
+aasist,10dB,GLM-TTS,reference_continue,reference.prefix,reference.continued,185,32,13,33.076923,42.564103,9.487179,-1.538462,20.512821,25.384615,13,8,2,6,0.240862,0.012272,0.433373,4,9,0.659114
+aasist,10dB,GLM-TTS,reference_fade,reference.prefix,reference.faded,185,35,3,33.076923,49.487179,16.410256,5.641026,28.205128,20.512821,13,7,0,6,0.62284,0.458295,0.798054,0,13,0.641079
+aasist,10dB,GLM-TTS,tail_content,quiet.faded,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.432922,-0.615281,-0.278543,13,0,0.488264
+aasist,10dB,GLM-TTS,continued_gain,quiet.continued,median.continued,185,0,14,100.0,92.820513,-7.179487,-14.358974,-1.025641,7.179487,13,4,4,0,-1.667625,-1.816003,-1.488049,13,0,1.667625
+aasist,10dB,GLM-TTS,faded_gain,quiet.faded,median.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-1.566343,-1.678856,-1.448303,13,0,1.566343
+mms,10dB,GLM-TTS,double,quiet.prefix,double.prefix,185,0,0,96.923077,96.923077,0.0,0.0,0.0,0.0,13,0,0,0,-0.001436,-0.00575,0.003029,6,7,0.014737
+mms,10dB,GLM-TTS,continue,quiet.prefix,quiet.continued,185,4,5,96.923077,96.666667,-0.25641,-5.897436,5.128205,5.384615,13,4,2,2,-0.084899,-0.477615,0.278248,6,7,1.088679
+mms,10dB,GLM-TTS,fade,quiet.prefix,quiet.faded,185,0,17,96.923077,87.692308,-9.230769,-16.410256,-3.076923,9.230769,13,6,6,0,-0.79532,-1.157244,-0.447502,12,1,1.237988
+mms,10dB,GLM-TTS,median_gain,quiet.prefix,median.prefix,185,0,0,96.923077,96.923077,0.0,0.0,0.0,0.0,13,0,0,0,-0.001537,-0.006055,0.00315,6,7,0.015465
+mms,10dB,GLM-TTS,median_continue,median.prefix,median.continued,185,4,5,96.923077,96.666667,-0.25641,-5.897436,5.128205,5.384615,13,4,2,2,-0.081613,-0.471822,0.279636,6,7,1.086648
+mms,10dB,GLM-TTS,median_fade,median.prefix,median.faded,185,0,16,96.923077,88.461538,-8.461538,-15.641026,-2.564103,8.461538,13,6,6,0,-0.797269,-1.153681,-0.453145,12,1,1.239255
+mms,10dB,GLM-TTS,reference_continue,reference.prefix,reference.continued,185,4,5,96.923077,96.666667,-0.25641,-5.897436,5.128205,5.384615,13,4,2,2,-0.081245,-0.47096,0.27973,6,7,1.086078
+mms,10dB,GLM-TTS,reference_fade,reference.prefix,reference.faded,185,0,16,96.923077,88.461538,-8.461538,-15.641026,-2.564103,8.461538,13,6,6,0,-0.797888,-1.153778,-0.454285,12,1,1.240075
+mms,10dB,GLM-TTS,tail_content,quiet.faded,quiet.continued,185,16,0,87.692308,96.666667,8.974359,3.076923,16.153846,8.974359,13,6,0,6,0.710421,0.240882,1.196152,4,9,1.5327
+mms,10dB,GLM-TTS,continued_gain,quiet.continued,median.continued,185,0,0,96.666667,96.666667,0.0,0.0,0.0,0.0,13,0,0,0,0.001749,-0.003195,0.006812,6,7,0.016104
+mms,10dB,GLM-TTS,faded_gain,quiet.faded,median.faded,185,1,0,87.692308,88.461538,0.769231,0.0,2.307692,0.769231,13,1,0,1,-0.003486,-0.015087,0.007934,6,7,0.032467
+aasist,clean,Qwen3-TTS,double,quiet.prefix,double.prefix,37,0,5,100.0,85.897436,-14.102564,-32.051282,0.0,14.102564,13,3,3,0,0.140854,-0.173716,0.467203,5,8,0.753986
+aasist,clean,Qwen3-TTS,continue,quiet.prefix,quiet.continued,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.234244,0.019695,0.478819,4,9,0.519381
+aasist,clean,Qwen3-TTS,fade,quiet.prefix,quiet.faded,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.630265,0.469259,0.806205,0,13,0.638562
+aasist,clean,Qwen3-TTS,median_gain,quiet.prefix,median.prefix,37,0,5,100.0,85.897436,-14.102564,-32.051282,0.0,14.102564,13,3,3,0,0.207428,-0.130312,0.56106,4,9,0.833459
+aasist,clean,Qwen3-TTS,median_continue,median.prefix,median.continued,37,5,1,85.897436,97.435897,11.538462,-2.564103,30.769231,16.666667,13,4,1,3,0.616488,0.336401,0.94785,1,12,0.963109
+aasist,clean,Qwen3-TTS,median_fade,median.prefix,median.faded,37,5,0,85.897436,100.0,14.102564,0.0,32.051282,14.102564,13,3,0,3,1.107184,0.875443,1.348989,0,13,1.107184
+aasist,clean,Qwen3-TTS,reference_continue,reference.prefix,reference.continued,37,6,2,80.769231,92.307692,11.538462,-5.128205,29.487179,21.794872,13,6,2,4,0.745342,0.431899,1.070781,1,12,1.287206
+aasist,clean,Qwen3-TTS,reference_fade,reference.prefix,reference.faded,37,7,0,80.769231,100.0,19.230769,3.846154,38.461538,19.230769,13,4,0,4,1.585174,1.221459,1.950364,0,13,1.585174
+aasist,clean,Qwen3-TTS,tail_content,quiet.faded,quiet.continued,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.396021,-0.51945,-0.237627,12,1,0.530231
+aasist,clean,Qwen3-TTS,continued_gain,quiet.continued,median.continued,37,0,1,100.0,97.435897,-2.564103,-7.692308,0.0,2.564103,13,1,1,0,0.589672,0.282087,0.951211,1,12,0.837039
+aasist,clean,Qwen3-TTS,faded_gain,quiet.faded,median.faded,37,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.684347,0.402369,0.967367,1,12,0.837365
+mms,clean,Qwen3-TTS,double,quiet.prefix,double.prefix,37,0,0,69.230769,69.230769,0.0,0.0,0.0,0.0,13,0,0,0,-0.008403,-0.016409,-0.000795,10,3,0.017753
+mms,clean,Qwen3-TTS,continue,quiet.prefix,quiet.continued,37,0,7,69.230769,50.0,-19.230769,-32.051282,-7.692308,19.230769,13,6,6,0,-0.88925,-1.170541,-0.632787,13,0,1.131346
+mms,clean,Qwen3-TTS,fade,quiet.prefix,quiet.faded,37,2,10,69.230769,46.153846,-23.076923,-41.025641,-5.128205,33.333333,13,9,7,1,-1.957564,-2.94776,-1.143399,13,0,2.452725
+mms,clean,Qwen3-TTS,median_gain,quiet.prefix,median.prefix,37,0,0,69.230769,69.230769,0.0,0.0,0.0,0.0,13,0,0,0,-0.008859,-0.017273,-0.000849,10,3,0.018712
+mms,clean,Qwen3-TTS,median_continue,median.prefix,median.continued,37,0,7,69.230769,50.0,-19.230769,-32.051282,-7.692308,19.230769,13,6,6,0,-0.892206,-1.172561,-0.636331,13,0,1.127978
+mms,clean,Qwen3-TTS,median_fade,median.prefix,median.faded,37,2,10,69.230769,46.153846,-23.076923,-41.025641,-5.128205,33.333333,13,9,7,1,-1.996303,-2.987111,-1.18642,13,0,2.485175
+mms,clean,Qwen3-TTS,reference_continue,reference.prefix,reference.continued,37,0,7,69.230769,50.0,-19.230769,-32.051282,-7.692308,19.230769,13,6,6,0,-0.892276,-1.172049,-0.637635,13,0,1.126663
+mms,clean,Qwen3-TTS,reference_fade,reference.prefix,reference.faded,37,2,11,69.230769,43.589744,-25.641026,-46.153846,-7.692308,35.897436,13,9,7,1,-2.001353,-2.992604,-1.192224,13,0,2.491142
+mms,clean,Qwen3-TTS,tail_content,quiet.faded,quiet.continued,37,7,6,46.153846,50.0,3.846154,-11.538462,20.512821,34.615385,13,9,3,3,1.068315,0.250366,2.060217,5,8,2.30553
+mms,clean,Qwen3-TTS,continued_gain,quiet.continued,median.continued,37,0,0,50.0,50.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.011815,-0.023539,-0.001029,10,3,0.026229
+mms,clean,Qwen3-TTS,faded_gain,quiet.faded,median.faded,37,0,0,46.153846,46.153846,0.0,0.0,0.0,0.0,13,0,0,0,-0.047597,-0.066812,-0.027707,11,2,0.058397
+aasist,10dB,Qwen3-TTS,double,quiet.prefix,double.prefix,185,0,21,100.0,87.948718,-12.051282,-21.282051,-4.102564,12.051282,13,5,5,0,-1.505217,-1.603342,-1.407459,13,0,1.505217
+aasist,10dB,Qwen3-TTS,continue,quiet.prefix,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.091746,-0.013463,0.212871,5,8,0.389436
+aasist,10dB,Qwen3-TTS,fade,quiet.prefix,quiet.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.550984,0.469076,0.628617,0,13,0.550984
+aasist,10dB,Qwen3-TTS,median_gain,quiet.prefix,median.prefix,185,0,31,100.0,82.307692,-17.692308,-30.00641,-6.153846,17.692308,13,6,6,0,-1.688422,-1.786149,-1.592024,13,0,1.688422
+aasist,10dB,Qwen3-TTS,median_continue,median.prefix,median.continued,185,27,15,82.307692,90.25641,7.948718,-2.051282,20.262821,23.333333,13,8,3,5,0.169845,0.001196,0.327884,3,10,0.615242
+aasist,10dB,Qwen3-TTS,median_fade,median.prefix,median.faded,185,30,0,82.307692,99.230769,16.923077,6.153846,28.205128,16.923077,13,6,0,6,0.813864,0.709198,0.912245,0,13,0.813864
+aasist,10dB,Qwen3-TTS,reference_continue,reference.prefix,reference.continued,185,22,20,45.128205,46.153846,1.025641,-8.717949,10.25641,21.538462,13,10,3,6,0.164091,-0.01622,0.317042,3,10,0.583929
+aasist,10dB,Qwen3-TTS,reference_fade,reference.prefix,reference.faded,185,52,0,45.128205,71.794872,26.666667,15.384615,37.435897,26.666667,13,10,0,10,0.680254,0.57619,0.792208,0,13,0.68175
+aasist,10dB,Qwen3-TTS,tail_content,quiet.faded,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.459237,-0.567795,-0.350292,13,0,0.502763
+aasist,10dB,Qwen3-TTS,continued_gain,quiet.continued,median.continued,185,0,19,100.0,90.25641,-9.74359,-15.897436,-4.102564,9.74359,13,7,7,0,-1.610323,-1.740857,-1.48187,13,0,1.610323
+aasist,10dB,Qwen3-TTS,faded_gain,quiet.faded,median.faded,185,0,1,100.0,99.230769,-0.769231,-2.307692,0.0,0.769231,13,1,1,0,-1.425542,-1.506024,-1.343676,13,0,1.425542
+mms,10dB,Qwen3-TTS,double,quiet.prefix,double.prefix,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.002643,-0.004958,-0.000357,9,4,0.005979
+mms,10dB,Qwen3-TTS,continue,quiet.prefix,quiet.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.247029,0.10765,0.420966,0,13,0.360788
+mms,10dB,Qwen3-TTS,fade,quiet.prefix,quiet.faded,185,0,1,100.0,99.487179,-0.512821,-1.538462,0.0,0.512821,13,1,1,0,-0.592512,-0.841727,-0.362151,12,1,0.677078
+mms,10dB,Qwen3-TTS,median_gain,quiet.prefix,median.prefix,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.002813,-0.005256,-0.000404,9,4,0.006305
+mms,10dB,Qwen3-TTS,median_continue,median.prefix,median.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.246998,0.106364,0.42118,0,13,0.361439
+mms,10dB,Qwen3-TTS,median_fade,median.prefix,median.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.597061,-0.846765,-0.365257,12,1,0.681252
+mms,10dB,Qwen3-TTS,reference_continue,reference.prefix,reference.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,0.24695,0.106131,0.421458,0,13,0.361515
+mms,10dB,Qwen3-TTS,reference_fade,reference.prefix,reference.faded,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.597578,-0.847043,-0.365809,12,1,0.681511
+mms,10dB,Qwen3-TTS,tail_content,quiet.faded,quiet.continued,185,1,0,99.487179,100.0,0.512821,0.0,1.538462,0.512821,13,1,0,1,0.83954,0.597811,1.108984,0,13,0.888648
+mms,10dB,Qwen3-TTS,continued_gain,quiet.continued,median.continued,185,0,0,100.0,100.0,0.0,0.0,0.0,0.0,13,0,0,0,-0.002843,-0.004021,-0.001765,12,1,0.004284
+mms,10dB,Qwen3-TTS,faded_gain,quiet.faded,median.faded,185,1,0,99.487179,100.0,0.512821,0.0,1.538462,0.512821,13,1,0,1,-0.007361,-0.011206,-0.003802,11,2,0.014095
