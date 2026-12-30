@@ -1,3 +1,15 @@
+# Telephony spoof evaluation
+
+**Which fakes slip past both AASIST and MMS-300M?** This fork evaluates pretrained AASIST on the same 72 In-the-Wild recordings and eight audio conditions as the [MMS-300M pilot](https://github.com/geronimo03/AntiDeepfake/tree/78d6c85c860b9d11892ac99360db53f4662a6e1c/experiments/telephony/pilot).
+
+At 10 dB SNR, AASIST missed **12 of 27 fakes** and MMS missed **4 of 27**. Only one miss was shared. AASIST also flagged 27 of 45 genuine clips, compared with three for MMS.
+
+[Read the results](pilot/README.md) · [Reproduce the experiment](pilot/REPRODUCE.md) · [Inference adapter](aasist_adapter.py) · [Paired comparison](compare_mms.py)
+
+The original NAVER AASIST documentation follows.
+
+---
+
 # AASIST
 
 This repository provides the overall framework for training and evaluating audio anti-spoofing systems proposed in ['AASIST: Audio Anti-Spoofing using Integrated Spectro-Temporal Graph Attention Networks'](https://arxiv.org/abs/2110.01200)

@@ -1,0 +1,35 @@
+{
+  "bootstrap": 2000,
+  "checkpoint_sha256": "51d2d9cf0738172f61e2a384ec50a54a55363240f67c971ed55a92435bc1a1c0",
+  "clean_dev_threshold": -1.754345178604126,
+  "conditions": [
+    "clean",
+    "band8",
+    "mulaw",
+    "alaw",
+    "band8_snr20",
+    "band8_snr10",
+    "snr20",
+    "snr10"
+  ],
+  "dataset": "In-the-Wild",
+  "device": "cpu",
+  "limit": 128,
+  "max_seconds": 2.0,
+  "model": "AASIST",
+  "pilot_commit": "78d6c85c860b9d11892ac99360db53f4662a6e1c",
+  "protocol_sha256": "b44c7bb3b7089fd7a3673ff21850904060351c2e15d4499bd2c82668eefedddb",
+  "python": "3.10.22",
+  "samples": 64600,
+  "score": "raw bona fide logit",
+  "seed": 1234,
+  "test_views_sha256": "fc23e10b5c6020a7d8cd0098b2ce40fe0790f9490787261796e4720ce7a33956",
+  "threads": 2,
+  "valid_clean_sha256": "d24e8845f01ec2d4c8c8882b45742da98478e0c3012574194cedab4f08c72006",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "soundfile": "0.13.1",
+    "torch": "2.6.0+cpu"
+  }
+}

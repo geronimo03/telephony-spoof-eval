@@ -1,0 +1,7 @@
+condition,n_fake,miss_mms,miss_aasist,miss_both,caught_by_both_clean,new_mms,new_aasist,new_both
+clean,27,0,5,0,22,0,0,0
+band8,27,0,5,0,22,0,0,0
+snr20,27,1,10,0,22,1,5,0
+snr10,27,4,12,1,22,4,7,1
+band8_snr20,27,1,10,0,22,1,5,0
+band8_snr10,27,4,12,1,22,4,7,1
