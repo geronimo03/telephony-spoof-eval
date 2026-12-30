@@ -1,10 +1,14 @@
 # Telephony spoof evaluation
 
-**Which fakes slip past both AASIST and MMS-300M?** This fork evaluates pretrained AASIST on the same 72 In-the-Wild recordings and eight audio conditions as the [MMS-300M pilot](https://github.com/geronimo03/AntiDeepfake/tree/78d6c85c860b9d11892ac99360db53f4662a6e1c/experiments/telephony/pilot).
+**Do the same deepfakes slip through under different noise draws?** This fork compares pretrained AASIST and MMS-300M on 72 short In-the-Wild recordings with matched simulated channel changes.
 
-At 10 dB SNR, AASIST missed **12 of 27 fakes** and MMS missed **4 of 27**. Only one miss was shared. AASIST also flagged 27 of 45 genuine clips, compared with three for MMS.
+[30-seed results](noise30/README.md) · [Reproduce the run](noise30/REPRODUCE.md) · [Original eight-condition pilot](pilot/README.md) · [AASIST adapter](aasist_adapter.py)
 
-[Read the results](pilot/README.md) · [Reproduce the experiment](pilot/REPRODUCE.md) · [Inference adapter](aasist_adapter.py) · [Paired comparison](compare_mms.py)
+At 16 kHz and 10 dB SNR, MMS missed **14.94%** of fake trials across 30 fresh draws, close to the original **14.81%**. No new draw produced the exact same four misses. AASIST missed **46.91%** of fake trials. Both detectors missed ItW-28266 together on **22 of 30** draws.
+
+![Paired decisions for the four original MMS misses across 30 noise seeds](noise30/cases.svg)
+
+[Per-seed metrics](noise30/by_seed.csv) · [Per-recording errors](noise30/by_recording.csv) · [Original MMS study](https://github.com/geronimo03/AntiDeepfake/tree/78d6c85c860b9d11892ac99360db53f4662a6e1c/experiments/telephony/pilot)
 
 The original NAVER AASIST documentation follows.
 

@@ -1,0 +1,13 @@
+condition,group,n_clips,n_trials,aasist_only_wrong,mms_only_wrong,both_wrong,both_correct
+band8_snr20,fake,27,810,284,14,0,512
+band8_snr20,fake_caught_by_both_clean,22,660,134,14,0,512
+band8_snr20,real,45,1350,759,93,26,472
+band8_snr10,fake,27,810,344,78,39,349
+band8_snr10,fake_caught_by_both_clean,22,660,196,78,39,347
+band8_snr10,real,45,1350,778,32,30,510
+snr20,fake,27,810,303,15,0,492
+snr20,fake_caught_by_both_clean,22,660,153,15,0,492
+snr20,real,45,1350,718,94,18,520
+snr10,fake,27,810,337,78,43,352
+snr10,fake_caught_by_both_clean,22,660,190,78,43,349
+snr10,real,45,1350,770,34,30,516
