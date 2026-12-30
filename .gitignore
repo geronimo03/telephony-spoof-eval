@@ -135,3 +135,7 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Local In-the-Wild archive, manifests, and trial scores
+/telephony-assets/
+/runs/

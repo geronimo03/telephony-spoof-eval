@@ -1,0 +1,5 @@
+# CPU inference on Linux with Python 3.10. See the pilot README for the PyTorch CPU index.
+torch==2.6.0+cpu
+numpy==1.26.4
+scipy==1.13.1
+soundfile==0.13.1
