@@ -2,6 +2,8 @@
 
 **Do the same deepfakes slip through under different noise draws?** This fork compares pretrained AASIST and MMS-300M on 72 short In-the-Wild recordings with matched simulated channel changes.
 
+**[Case study · Why did both detectors miss ItW-28266?](case28266/README.md)** Doubling the noisy waveform corrected all 60 AASIST misses and changed no MMS decisions. On fresh draws, extending the same noisy excerpt with a brief fade and noise reduced MMS misses from 39/60 to 6/60. [See the paired results](case28266/decisions.svg).
+
 [30-seed results](noise30/README.md) · [Reproduce the run](noise30/REPRODUCE.md) · [Original eight-condition pilot](pilot/README.md) · [AASIST adapter](aasist_adapter.py)
 
 At 16 kHz and 10 dB SNR, MMS missed **14.94%** of fake trials across 30 fresh draws, close to the original **14.81%**. No new draw produced the exact same four misses. AASIST missed **46.91%** of fake trials. Both detectors missed ItW-28266 together on **22 of 30** draws.
