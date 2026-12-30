@@ -1,0 +1,56 @@
+name: Paired noise evaluation
+on:
+  push:
+    branches: [experiment/noise30]
+    paths: [.github/workflows/noise30.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [0, 9, 18, 27, 36, 45, 54, 63]
+    env:
+      OMP_NUM_THREADS: 3
+      MKL_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+      OMP_WAIT_POLICY: PASSIVE
+      MALLOC_MMAP_THRESHOLD_: 1073741824
+      MALLOC_TRIM_THRESHOLD_: -1
+      MALLOC_ARENA_MAX: 2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - name: Set up the reference implementation
+        run: |
+          git clone --no-checkout https://github.com/geronimo03/AntiDeepfake.git ../AntiDeepfake
+          git -C ../AntiDeepfake checkout --detach 78d6c85c860b9d11892ac99360db53f4662a6e1c
+          bash ../AntiDeepfake/experiments/telephony/setup_cpu.sh
+          bash ../AntiDeepfake/experiments/telephony/fetch_pilot.sh
+      - name: Run both frozen models on this subset
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          for model in aasist mms; do
+            python repeat_noise.py "$model" --start "$START" --stop "$((START+9))" \
+              --threads 3 --itw ../AntiDeepfake/telephony-assets/index-128.zip \
+              --checkpoint ../AntiDeepfake/telephony-assets/model.safetensors
+          done
+      - name: Save scores only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: noise30-${{ matrix.start }}
+          path: runs/noise30/*/*.npz
+          if-no-files-found: error
+          retention-days: 1
