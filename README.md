@@ -1,5 +1,7 @@
 # Telephony spoof evaluation
 
+**[Why did the AND gain disappear without ItW-10602?](case10602/README.md)** One genuine recording accounted for 11 of 13 false alarms removed by the fitted AASIST gate. Doubling only that recording's noisy waveform removed the entire 30-trial advantage after refitting. [Paired probes](case10602/influence.svg) · [Reproduce](case10602/REPRODUCE.md)
+
 **[External replication · Do the gain and endpoint effects recur?](emime/README.md)** On 13 new speakers and four cloning systems, doubling the quiet noisy input reduced AASIST misses by 15.5 percentage points but increased genuine false alarms by 19.0 points. Fading to noise reduced MMS-300M misses by 6.2 points. Most of that change came from F5-TTS and GLM-TTS. [Paired results](emime/changes.svg) · [Reproduce](emime/REPRODUCE.md)
 
 **Do the same deepfakes slip through under different noise draws?** This fork compares pretrained AASIST and MMS-300M on 72 short In-the-Wild recordings with matched simulated channel changes.
