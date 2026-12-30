@@ -1,0 +1,55 @@
+name: EMIME paired amplitude and endpoint evaluation
+on:
+  push:
+    branches: [experiment/emime-replication]
+    paths: [.github/workflows/emime.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        speaker: [MF1, MF3, MF4, MF5, MF6, MF7, MM1, MM2, MM3, MM4, MM5, MM6, MM7]
+    env:
+      OMP_NUM_THREADS: 3
+      MKL_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+      OMP_WAIT_POLICY: PASSIVE
+      MALLOC_MMAP_THRESHOLD_: 1073741824
+      MALLOC_TRIM_THRESHOLD_: -1
+      MALLOC_ARENA_MAX: 2
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - name: Set up both frozen detectors
+        run: |
+          git clone --no-checkout https://github.com/geronimo03/AntiDeepfake.git ../AntiDeepfake
+          git -C ../AntiDeepfake checkout --detach 78d6c85c860b9d11892ac99360db53f4662a6e1c
+          bash ../AntiDeepfake/experiments/telephony/setup_cpu.sh
+          curl -fsSL --retry 4 --max-filesize 1269622944 -o ../model.safetensors \
+            https://huggingface.co/nii-yamagishilab/mms-300m-anti-deepfake/resolve/7928e119e09f616b2ce698892e00ca22dbaa40bf/model.safetensors
+      - name: Score paired views for one speaker
+        env:
+          SPEAKER: ${{ matrix.speaker }}
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          for model in aasist mms; do
+            python emime_probes.py "$model" "$SPEAKER"
+          done
+      - name: Save only the scores and trial identifiers
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: emime-${{ matrix.speaker }}
+          path: runs/emime/*.csv
+          if-no-files-found: error
+          retention-days: 1
