@@ -179,6 +179,33 @@ def level_batches(repo, archive, start=0, stop=17):
             yield uid, names, seeds, x
 
 
+def context_batches(wave, start=60, stop=120):
+    """New draws with the exact same prefix and two different extensions."""
+    groups = {}
+    # Keep the prefix intact. Fade out the source during the first 10 ms
+    # of the extension to avoid a discontinuity, then leave only the noise.
+    taper = .5 + .5 * np.cos(np.pi * np.clip((np.arange(len(wave)) - LENGTH) / 160, 0, 1))
+    for s in range(start, stop):
+        rng = int(hashlib.sha256(f"{s}:{TARGET}".encode()).hexdigest()[:16], 16)
+        raw = np.random.default_rng(rng).standard_normal(len(wave))
+        x = wave[:LENGTH]
+        noise = raw * np.sqrt(power(x) / power(raw[:LENGTH])) * 10 ** (-10 / 20)
+        mixture = wave + noise
+        for name, y in (("prefix10", mixture[:LENGTH]),
+                        ("last2_fixed", mixture[-LENGTH:]),
+                        ("to2600_fixed", mixture[:41600]),
+                        ("full_fixed", mixture),
+                        ("noise_tail", wave * taper + noise),
+                        ("full10", wave + noise_for(wave, raw))):
+            groups.setdefault(len(y), []).append((name, s, y))
+    for entries in groups.values():
+        names, seeds, inputs = zip(*entries)
+        x = np.asarray(inputs, dtype="<f4")
+        if not np.isfinite(x).all() or np.max(np.abs(x)) > 1:
+            raise ValueError("Invalid extension")
+        yield TARGET, names, seeds, x
+
+
 def run(args):
     if args.model == "aasist":
         import aasist_adapter  # Resolve this repository's models package first.
@@ -187,7 +214,10 @@ def run(args):
         groups = level_batches(args.pilot_repo, args.itw, args.start, args.stop)
     else:
         audio, speakers = sources(args.pilot_repo, args.itw)
-        groups = batches(audio, neighbors(audio, speakers), args.start, args.stop)
+        if args.context:
+            groups = context_batches(audio[TARGET], args.start, args.stop)
+        else:
+            groups = batches(audio, neighbors(audio, speakers), args.start, args.stop)
     score = setup_model(args)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{args.model}-{args.start:02d}-{args.stop:02d}.csv"
@@ -210,18 +240,23 @@ if __name__ == "__main__":
     p.add_argument("--pilot-repo", type=Path, default=Path("../AntiDeepfake"))
     p.add_argument("--itw", type=Path, default=Path("telephony-assets/index-128.zip"))
     p.add_argument("--checkpoint", type=Path, default=Path("telephony-assets/model.safetensors"))
-    p.add_argument("--levels", action="store_true", help="Run the same-speaker level follow-up")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--levels", action="store_true", help="Run the same-speaker level follow-up")
+    mode.add_argument("--context", action="store_true", help="Run the fixed-prefix follow-up")
     p.add_argument("--out", type=Path)
-    p.add_argument("--start", type=int, default=0)
+    p.add_argument("--start", type=int)
     p.add_argument("--stop", type=int)
     p.add_argument("--threads", type=int, default=3)
     args = p.parse_args()
-    limit = 17 if args.levels else 60
+    first, limit = (60, 120) if args.context else (0, 17 if args.levels else 60)
+    if args.start is None:
+        args.start = first
     if args.stop is None:
         args.stop = limit
     if args.out is None:
-        args.out = Path("runs/levels28266" if args.levels else "runs/case28266")
-    if not 0 <= args.start < args.stop <= limit or args.threads < 1:
+        folder = "context28266" if args.context else "levels28266" if args.levels else "case28266"
+        args.out = Path("runs") / folder
+    if not first <= args.start < args.stop <= limit or args.threads < 1:
         p.error("Invalid range or thread count")
     args.batch_size = 1 if args.model == "aasist" else 8
     run(args)
