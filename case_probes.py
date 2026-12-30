@@ -145,17 +145,56 @@ def batches(audio, peers, start, stop):
             yield uid, names, seeds, x
 
 
+def level_batches(repo, archive, start=0, stop=17):
+    """Counterbalance level within one speaker group while holding each mixture fixed."""
+    data = protocol(repo)
+    args = SimpleNamespace(itw=archive, seed=PILOT["seed"], limit=PILOT["limit"])
+    with data.dataset(args) as (rows, get):
+        test = test_rows(rows)
+        speaker = next(r["Speaker"] for r in test if r["ID"] == TARGET)
+        group = [r for r in test if r["Speaker"] == speaker]
+        if len(group) != 17:
+            raise ValueError("Unexpected speaker group")
+        rms = {}
+        for r in test:
+            if r["Label"] == "fake" or r["Speaker"] == speaker:
+                clean = data.make_views(get(r), r, PILOT["seed"], 2.)[0]
+                rms[r["ID"]] = np.sqrt(power(clean.astype(float)))
+        other = [rms[r["ID"]] for r in test if r["Label"] == "fake" and r["ID"] != TARGET]
+        # Median in dB is the geometric mean of the middle two RMS values.
+        median = np.exp(np.median(np.log(other)))
+        for r in group[start:stop]:
+            uid = r["ID"]
+            base = [data.make_views(get(r), r, PILOT["seed"], 2.)[0]]
+            base.extend(data.make_views(get(r), r, seed, 2.)[-1] for seed in range(30))
+            names, seeds, inputs = [], [], []
+            for label, level in (("original", rms[uid]), ("quiet", rms[TARGET]), ("median", median)):
+                for seed, view in enumerate(base, -1):
+                    names.append(label)
+                    seeds.append(seed)
+                    inputs.append(view.astype(float) * (level / rms[uid]))
+            x = np.asarray(inputs, dtype="<f4")
+            if not np.isfinite(x).all() or np.max(np.abs(x)) > 1:
+                raise ValueError(f"Out of range for {uid}")
+            yield uid, names, seeds, x
+
+
 def run(args):
     if args.model == "aasist":
         import aasist_adapter  # Resolve this repository's models package first.
-    audio, speakers = sources(args.pilot_repo, args.itw)
+    if args.levels:
+        protocol(args.pilot_repo)
+        groups = level_batches(args.pilot_repo, args.itw, args.start, args.stop)
+    else:
+        audio, speakers = sources(args.pilot_repo, args.itw)
+        groups = batches(audio, neighbors(audio, speakers), args.start, args.stop)
     score = setup_model(args)
     args.out.mkdir(parents=True, exist_ok=True)
     path = args.out / f"{args.model}-{args.start:02d}-{args.stop:02d}.csv"
     with path.with_suffix(".tmp").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(FIELDS)
-        for uid, names, seeds, x in batches(audio, neighbors(audio, speakers), args.start, args.stop):
+        for uid, names, seeds, x in groups:
             z = score(x)
             if not np.isfinite(z).all():
                 raise ValueError("Nonfinite scores")
@@ -171,12 +210,18 @@ if __name__ == "__main__":
     p.add_argument("--pilot-repo", type=Path, default=Path("../AntiDeepfake"))
     p.add_argument("--itw", type=Path, default=Path("telephony-assets/index-128.zip"))
     p.add_argument("--checkpoint", type=Path, default=Path("telephony-assets/model.safetensors"))
-    p.add_argument("--out", type=Path, default=Path("runs/case28266"))
+    p.add_argument("--levels", action="store_true", help="Run the same-speaker level follow-up")
+    p.add_argument("--out", type=Path)
     p.add_argument("--start", type=int, default=0)
-    p.add_argument("--stop", type=int, default=60)
+    p.add_argument("--stop", type=int)
     p.add_argument("--threads", type=int, default=3)
     args = p.parse_args()
-    if not 0 <= args.start < args.stop <= 60 or args.threads < 1:
-        p.error("Invalid seed range or thread count")
+    limit = 17 if args.levels else 60
+    if args.stop is None:
+        args.stop = limit
+    if args.out is None:
+        args.out = Path("runs/levels28266" if args.levels else "runs/case28266")
+    if not 0 <= args.start < args.stop <= limit or args.threads < 1:
+        p.error("Invalid range or thread count")
     args.batch_size = 1 if args.model == "aasist" else 8
     run(args)
