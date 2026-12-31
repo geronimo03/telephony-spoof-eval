@@ -1,0 +1,64 @@
+name: Korean matched-prompt evaluation
+on:
+  push:
+    branches: [experiment/korean-antispoof]
+    paths: [.github/workflows/korean.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      OMP_NUM_THREADS: 3
+      MKL_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+      OMP_WAIT_POLICY: PASSIVE
+      MALLOC_MMAP_THRESHOLD_: 1073741824
+      MALLOC_TRIM_THRESHOLD_: -1
+      MALLOC_ARENA_MAX: 2
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - name: Install pinned CPU inference environment
+        run: |
+          git clone --no-checkout https://github.com/geronimo03/AntiDeepfake.git ../AntiDeepfake
+          git -C ../AntiDeepfake checkout --detach 78d6c85c860b9d11892ac99360db53f4662a6e1c
+          bash ../AntiDeepfake/experiments/telephony/setup_cpu.sh
+      - name: Check sources and run frozen AASIST
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          python korean_run.py fetch --shard "$SHARD"
+          python korean_run.py aasist --shard "$SHARD"
+      - name: Save AASIST score records
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: aasist-${{ matrix.shard }}
+          path: runs/korean/aasist/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Run frozen MMS-300M on the same waveforms
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          curl -fsSL --retry 5 --max-filesize 1269622944 -o ../model.safetensors \
+            https://huggingface.co/nii-yamagishilab/mms-300m-anti-deepfake/resolve/7928e119e09f616b2ce698892e00ca22dbaa40bf/model.safetensors
+          python korean_run.py mms --shard "$SHARD"
+      - name: Save MMS score records
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: mms-${{ matrix.shard }}
+          path: runs/korean/mms/
+          if-no-files-found: error
+          retention-days: 1
