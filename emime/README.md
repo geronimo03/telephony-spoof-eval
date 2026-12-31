@@ -4,6 +4,19 @@
 
 [Design](DESIGN.md) · [Reproduce](REPRODUCE.md) · [All paired effects](comparisons.csv) · [By speaker](by_speaker.csv) · [Scores](scores/) · [Original case](../case28266/README.md)
 
+### Telephone-channel extension
+
+The [channel protocol (한국어)](../EMIME_CHANNEL_PROTOCOL.ko.md) adds an 8 kHz round trip, linear PCM16, G.711 μ-law and A-law, with delay and SNR controls. The original findings below describe the 16 kHz experiment. The extension is exploratory on these same 13 speakers.
+
+From the repository root, run the following with the NumPy, SciPy and SoundFile versions in [Reproduce](REPRODUCE.md).
+
+```bash
+python -m unittest -v test_emime test_emime_g711 test_emime_channels test_emime_channel_run test_emime_channel_stats
+python emime_channel_run.py audit
+```
+
+The tests use synthetic signals and published scores. The audit fetches missing source audio from the pinned release, verifies the source and historical input hashes, and writes per-speaker signal checks under `runs/emime_channels/audit/`. Add `--cache-only` to prohibit downloads. Neither command loads a detector. Keep audio and run files outside Git.
+
 ## What changed when the input changed?
 
 The sample contains **13 speakers, 37 genuine recordings and 148 clones** from the [RVCBench cross-lingual release](https://huggingface.co/datasets/Nanboy/RVCBench-Cloned-Speech/tree/365897b08925e241672731f25bcb5edc5857417f). Each genuine recording has four synthetic counterparts with the same intended speaker and text. The 26 English and 11 Mandarin targets cover 25 distinct requested texts. These are controlled recordings and cross-lingual clones, with added noise to replicate the case study. This experiment did not simulate a telephone codec.

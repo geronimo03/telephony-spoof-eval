@@ -1,0 +1,67 @@
+EMIME CHANNEL EXTENSION    /    Offline verification
+Base repository    geronimo03/telephony-spoof-eval
+Base commit        f37b6a6cd85236bcf8faf8cdc72f2f044280c545
+Python             3.12.16 (the original inference environment uses Python 3.10)
+Environment A      numpy 1.26.4, scipy 1.13.1, soundfile 0.13.1
+Environment B      numpy 2.3.5, scipy 1.17.0, soundfile 0.13.1
+
+No EMIME WAV downloads, no detector inference, no new detector results.
+The signal tests use synthetic waveforms. The historical regression reads the
+13 published speaker score tables for 16 kHz. It checks 264 comparison rows and
+60 matched-ranking rows to 1.01e-6 absolute tolerance on numeric entries.
+The codec test covers all PCM16 inputs and every G.711 codeword for each law.
+
+An additional assembly check populated the full key grid by copying corresponding
+16 kHz scores across channels and using placeholder audit records. This exercise
+verified file joins, output dimensions, agreement with the original decisions
+and zero interaction for identical within-arm channel scores. These fixtures
+are not experimental evidence. No fictitious channel results are distributed.
+
+Command in both environments
+python -m unittest -v test_emime test_emime_channels test_emime_channel_run test_emime_channel_stats test_emime_g711
+
+Run A
+test_exact_prefix_and_fade (test_emime.EmimeProbeTests.test_exact_prefix_and_fade) ... ok
+test_invalid_audio (test_emime.EmimeProbeTests.test_invalid_audio) ... ok
+test_levels_and_snr (test_emime.EmimeProbeTests.test_levels_and_snr) ... ok
+test_manifest (test_emime.EmimeProbeTests.test_manifest) ... ok
+test_noise_paired_by_target (test_emime.EmimeProbeTests.test_noise_paired_by_target) ... ok
+test_canceling_flips (test_emime.PairedTests.test_canceling_flips) ... ok
+test_class_direction_and_macro_weight (test_emime.PairedTests.test_class_direction_and_macro_weight) ... ok
+test_bad_input (test_emime_channels.ChannelTests.test_bad_input) ... ok
+test_balancing_only_changes_tail_residual (test_emime_channels.ChannelTests.test_balancing_only_changes_tail_residual) ... ok
+test_exact_prefix_and_shared_residual_gain (test_emime_channels.ChannelTests.test_exact_prefix_and_shared_residual_gain) ... ok
+test_grid_and_hash (test_emime_channels.ChannelTests.test_grid_and_hash) ... ok
+test_lowpass_rejects_alias (test_emime_channels.ChannelTests.test_lowpass_rejects_alias) ... ok
+test_no_lookahead_and_latency (test_emime_channels.ChannelTests.test_no_lookahead_and_latency) ... ok
+test_pairing_is_by_target_not_clip (test_emime_channels.ChannelTests.test_pairing_is_by_target_not_clip) ... ok
+test_pcm_rounding_and_no_hidden_peak_normalization (test_emime_channels.ChannelTests.test_pcm_rounding_and_no_hidden_peak_normalization) ... ok
+test_receiver_control_preserves_residual_shape (test_emime_channels.ChannelTests.test_receiver_control_preserves_residual_shape) ... ok
+test_source_decode_both_rates (test_emime_channels.ChannelTests.test_source_decode_both_rates) ... ok
+test_audit_round_trip (test_emime_channel_run.RunnerTests.test_audit_round_trip) ... ok
+test_batch_lengths_and_deduplication (test_emime_channel_run.RunnerTests.test_batch_lengths_and_deduplication) ... ok
+test_cache_only_and_source_hash (test_emime_channel_run.RunnerTests.test_cache_only_and_source_hash) ... ok
+test_frozen_grid (test_emime_channel_run.RunnerTests.test_frozen_grid) ... ok
+test_guard_bad_scores_and_hash_mismatch (test_emime_channel_run.RunnerTests.test_guard_bad_scores_and_hash_mismatch) ... ok
+test_nonfinite_or_multicolumn_rejected (test_emime_channel_run.RunnerTests.test_nonfinite_or_multicolumn_rejected) ... ok
+test_interaction_signs_and_shared_reference (test_emime_channel_stats.ChannelStatsTests.test_interaction_signs_and_shared_reference) ... ok
+test_macro_errors_and_raw_flips (test_emime_channel_stats.ChannelStatsTests.test_macro_errors_and_raw_flips) ... ok
+test_matched_ranking_and_model_difference (test_emime_channel_stats.ChannelStatsTests.test_matched_ranking_and_model_difference) ... ok
+test_paired_bootstrap_cancels_shared_speaker_variation (test_emime_channel_stats.ChannelStatsTests.test_paired_bootstrap_cancels_shared_speaker_variation) ... ok
+test_primary_readout (test_emime_channel_stats.ChannelStatsTests.test_primary_readout) ... ok
+test_reproduces_both_published_tables (test_emime_channel_stats.PublishedBaselineTests.test_reproduces_both_published_tables)
+Exactly replay the original draws, thresholds, pairings and weighting. ... ok
+test_all_codes_and_pcm_inputs (test_emime_g711.G711Tests.test_all_codes_and_pcm_inputs) ... ok
+test_input_contract (test_emime_g711.G711Tests.test_input_contract) ... ok
+test_signed_boundaries_and_zero (test_emime_g711.G711Tests.test_signed_boundaries_and_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 8.245s
+
+OK
+
+Run B
+----------------------------------------------------------------------
+Ran 32 tests in 6.603s
+
+OK
