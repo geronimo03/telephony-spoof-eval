@@ -4,7 +4,25 @@
 
 [Design](DESIGN.md) · [Reproduce](REPRODUCE.md) · [All paired effects](comparisons.csv) · [By speaker](by_speaker.csv) · [Scores](scores/) · [Original case](../case28266/README.md)
 
-### Telephone-channel extension
+## Where the 185 recordings come from
+
+The [EMIME project](https://cordis.europa.eu/project/id/213845) studied how to preserve a speaker’s voice across languages in speech translation. Its [Mandarin–English database](https://www.pure.ed.ac.uk/ws/portalfiles/portal/15467021/The_EMIME_Mandarin_Bilingual_Database.pdf) contains natural speech recorded under controlled conditions. We used the [RVCBench bilingual subset](https://huggingface.co/datasets/Nanboy/RVCBench/blob/main/dataset.md) and the [pinned cross-lingual release](https://huggingface.co/datasets/Nanboy/RVCBench-Cloned-Speech/tree/365897b08925e241672731f25bcb5edc5857417f) for the genuine targets and their existing synthetic counterparts.
+
+For an English target, the genuine recording is the speaker reading the English text. The cloning systems used a Mandarin recording of that speaker as the voice prompt to synthesize the requested English text. For Mandarin targets the languages are reversed. Each target has one clone from each of CosyVoice 2, F5-TTS, GLM-TTS and Qwen3-TTS. The count below excludes the prompts.
+
+| Target language | Speakers | Genuine | Clones | Total |
+|---|---:|---:|---:|---:|
+| English | 13 | 26 | 104 | 130 |
+| Mandarin | 11 | 11 | 44 | 55 |
+| **Combined** | **13 unique** | **37** | **148** | **185** |
+
+The [fixed sample](manifest.csv) covers 25 distinct requested texts. All 13 speakers are native Mandarin speakers. Eleven contributed targets in both languages. Speaker and text matches follow the release metadata. Original sample rates differ by class (96 kHz genuine, 24 kHz synthetic), so we focus on changes within each recording. See the [selection criteria](REPRODUCE.md) and [selection code](../emime_select.py).
+
+## Telephone-channel extension
+
+**[Read the Korean report (PDF)](EMIME_channel_results_ko.pdf)** · [Inference run](https://github.com/geronimo03/telephony-spoof-eval/actions/runs/52901538593)
+
+We simulated telephone channels on the recordings. TX10 fixes the input SNR at 10 dB over the first two seconds. RX10 matches the received residual SNR to 10 dB over that same prefix. Across μ-law and A-law in these two settings, doubling the mixture lowered AASIST misses by 12.4–13.2 percentage points and raised genuine false alarms by 8.5–12.1 points. Fading to noise lowered MMS-300M misses by 4.8–6.0 points while the share of pairs in which genuine speech outranked its clone fell by 7.9–11.3 points.
 
 The [channel protocol (한국어)](../EMIME_CHANNEL_PROTOCOL.ko.md) adds an 8 kHz round trip, linear PCM16, G.711 μ-law and A-law, with delay and SNR controls. The original findings below describe the 16 kHz experiment. The extension is exploratory on these same 13 speakers.
 
@@ -17,9 +35,9 @@ python emime_channel_run.py audit
 
 The tests use synthetic signals and published scores. The audit fetches missing source audio from the pinned release, verifies the source and historical input hashes, and writes per-speaker signal checks under `runs/emime_channels/audit/`. Add `--cache-only` to prohibit downloads. Neither command loads a detector. Keep audio and run files outside Git.
 
-## What changed when the input changed?
+## Original 16 kHz results
 
-The sample contains **13 speakers, 37 genuine recordings and 148 clones** from the [RVCBench cross-lingual release](https://huggingface.co/datasets/Nanboy/RVCBench-Cloned-Speech/tree/365897b08925e241672731f25bcb5edc5857417f). Each genuine recording has four synthetic counterparts with the same intended speaker and text. The 26 English and 11 Mandarin targets cover 25 distinct requested texts. These are controlled recordings and cross-lingual clones, with added noise to replicate the case study. This experiment did not simulate a telephone codec.
+The original evaluation used the same 185 recordings at 16 kHz without a telephone codec.
 
 Start with the first two seconds at the [original case's](../case28266/README.md) quiet level of −34.36 dBFS and add white noise at 10 dB SNR. Either double the entire mixture, continue the source and noise to 2.961 seconds, or fade the source over 10 ms after two seconds while the noise continues to 2.961 seconds. Both longer inputs preserve the exact same prefix. Each target gets five paired noise draws. The clean controls use the same interventions without added noise.
 

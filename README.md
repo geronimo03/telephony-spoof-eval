@@ -4,6 +4,8 @@
 
 **[External replication · Do the gain and endpoint effects recur?](emime/README.md)** On 13 new speakers and four cloning systems, doubling the quiet noisy input reduced AASIST misses by 15.5 percentage points but increased genuine false alarms by 19.0 points. Fading to noise reduced MMS-300M misses by 6.2 points. Most of that change came from F5-TTS and GLM-TTS. [Paired results](emime/changes.svg) · [Reproduce](emime/REPRODUCE.md)
 
+**[EMIME telephone-channel results (한국어 PDF)](emime/EMIME_channel_results_ko.pdf)** The report introduces the [bilingual recordings and cross-lingual clones](emime/README.md#where-the-185-recordings-come-from), then compares 16 kHz, 8 kHz and G.711 under matched noise. Across both G.711 laws and SNR settings, fading to noise reduced MMS misses while genuine speech outranked its matched clones less often.
+
 **Do the same deepfakes slip through under different noise draws?** This fork compares pretrained AASIST and MMS-300M on 72 short In-the-Wild recordings with matched simulated channel changes.
 
 **[Case study · Why did both detectors miss ItW-28266?](case28266/README.md)** Doubling the noisy waveform corrected all 60 AASIST misses and changed no MMS decisions. On fresh draws, extending the same noisy excerpt with a brief fade and noise reduced MMS misses from 39/60 to 6/60. [See the paired results](case28266/decisions.svg).
