@@ -7,14 +7,14 @@
 Use the full [MiniIMin Korean anti-spoof protocol](https://huggingface.co/datasets/MiniIMin/korean-antispoof-dataset/tree/ae7907d1d8924631af3133508699b236f379cda3). Labels identify Zeroth-Korean and Azure TTS. The viewer alone omits the synthetic rows. The pinned CSV and audio digest map are checked in [the runner](../korean_run.py). No license was visible on the dataset page at selection. Consult the sources and applicable terms before reuse. Keep media, transcripts and the original CSV local.
 
 * 457 source utterance IDs, 10 human speaker prefixes, six named synthetic voices per ID. The last numeric field indexes the prompt. The six TTS files for a repeated prompt are byte-identical across its source speakers, verified before scoring.
-* Score all 457 genuine recordings and 423 × 6 distinct TTS files once per condition. Collapse 204 extra file entries by SHA-256. Reject any missing, contradictory or unexpected record. No score-based exclusions. This is prompt matching by ID, not independent transcription verification or speaker matching.
+* Score all 457 genuine recordings and 423 × 6 distinct TTS files once per condition. Collapse 204 extra file entries by SHA-256. Reject any missing, contradictory or unexpected record. No score-based exclusions. This is prompt matching by ID, not independent transcription verification or speaker matching. The centered windows need not contain the same words or phonemes.
 * Compare each real recording with its six corresponding syntheses, reusing scores for repeated prompts. These 2,742 comparisons are dependent. The voices belong to one TTS service. They are not six independent engines.
 
 ## Signal and decision rules
 
 1. Decode mono 16 kHz as float32. Center-crop 32,000 samples to reduce onset, offset and duration differences. Repeat from the beginning if shorter, count wraps. Fail on silent windows. No VAD or input denoising.
 2. Score native level on wide16, delay16 (40 samples), band8 (float), pcm8 (linear PCM16), mulaw and alaw. Use the [existing causal filters and G.711 implementation](../emime_channels.py). All narrowband paths return to 16 kHz at the detector boundary. Delay controls for filter latency. Bandwidth contrasts include resampling. Count PCM saturation.
-3. For level16 and level_mu, set the **input** RMS to the earlier EMIME reference median (−27.6195 dBFS), capped at unit peak. Log any cap. Compare to the respective native-level paths. This intervention may interact with quantization.
+3. For level16 and level_mu, set the **input** RMS to the earlier In-the-Wild reference level also used in EMIME (−27.6195 dBFS), capped at unit peak. Log any cap. Compare to the respective native-level paths. This intervention may interact with quantization.
 4. Reuse [frozen pilot adapters](../repeat_noise.py) with AASIST bona fide logit ≥ −1.754345178604126 or MMS-300M anti-deepfake real minus fake logit ≥ 0.9366294275969267 predicting genuine. No training, calibration, threshold search, checkpoint selection or Korean development set. AASIST repeats the window to 64,600 samples. MMS normalizes each waveform. Check that both models saw identical rendered input bytes before model-specific operations.
 
 ## Estimands
