@@ -1,26 +1,59 @@
-# Telephony spoof evaluation
+# Audio deepfake detection over telephone channels
 
-**[Why did the AND gain disappear without ItW-10602?](case10602/README.md)** One genuine recording accounted for 11 of 13 false alarms removed by the fitted AASIST gate. Doubling only that recording's noisy waveform removed the entire 30-trial advantage after refitting. [Paired probes](case10602/influence.svg) · [Reproduce](case10602/REPRODUCE.md)
+**Eunsoo Cho** · [Korean speech study](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md) · [EMIME study](emime/README.md) · [Reproduction guides](#reproduce-the-experiments) · [Original AASIST documentation](#aasist)
 
-**[External replication · Do the gain and endpoint effects recur?](emime/README.md)** On 13 new speakers and four cloning systems, doubling the quiet noisy input reduced AASIST misses by 15.5 percentage points but increased genuine false alarms by 19.0 points. Fading to noise reduced MMS-300M misses by 6.2 points. Most of that change came from F5-TTS and GLM-TTS. [Paired results](emime/changes.svg) · [Reproduce](emime/REPRODUCE.md)
+I simulate telephone channels to test how bandwidth, codecs, noise, and recording level affect **AASIST** and **MMS-300M**. I measure missed deepfakes, false alarms on genuine speech, and how often genuine recordings score higher than their synthetic counterparts.
 
-**[EMIME telephone-channel results (한국어 PDF)](emime/EMIME_channel_results_ko.pdf)** The report introduces the [bilingual recordings and cross-lingual clones](emime/README.md#where-the-185-recordings-come-from), then compares 16 kHz, 8 kHz and G.711 under matched noise. Across both G.711 laws and SNR settings, fading to noise reduced MMS misses while genuine speech outranked its matched clones less often.
+On MiniIMin’s Korean recordings, switching from 16 kHz to G.711 μ-law reduced AASIST’s miss rate from **6.90% to 1.26%** but raised its false alarm rate from **44.64% to 49.89%**. MMS-300M’s miss rate rose from **3.78% to 7.17%** on the same clips.
 
-**Do the same deepfakes slip through under different noise draws?** This fork compares pretrained AASIST and MMS-300M on 72 short In-the-Wild recordings with matched simulated channel changes.
+## Research index
 
-**[Case study · Why did both detectors miss ItW-28266?](case28266/README.md)** Doubling the noisy waveform corrected all 60 AASIST misses and changed no MMS decisions. On fresh draws, extending the same noisy excerpt with a brief fade and noise reduced MMS misses from 39/60 to 6/60. [See the paired results](case28266/decisions.svg).
+Study titles open the results. Code links open the experiment branches or the source files on `main`.
 
-[30-seed results](noise30/README.md) · [Reproduce the run](noise30/REPRODUCE.md) · [Original eight-condition pilot](pilot/README.md) · [AASIST adapter](aasist_adapter.py)
+### Korean and bilingual speech
 
-At 16 kHz and 10 dB SNR, MMS missed **14.94%** of fake trials across 30 fresh draws, close to the original **14.81%**. No new draw produced the exact same four misses. AASIST missed **46.91%** of fake trials. Both detectors missed ItW-28266 together on **22 of 30** draws.
+**Reports in Korean** · [MiniIMin and SpeechFake (PDF)](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/Korean_antispoof_results_ko.pdf) · [EMIME telephone channels (PDF)](emime/EMIME_channel_results_ko.pdf)
+
+| Study and results | What the experiment showed | Code |
+| --- | --- | --- |
+| [MiniIMin · Korean text to speech](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md#does-a-simple-recording-cue-separate-the-labels) | At 16 kHz, AASIST ranked genuine speech higher in 76.73% of 2,742 same-prompt pairs before level matching and 58.28% after. [Channels](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/matched.png) · [Voices](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/groups.png) | [korean-antispoof](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/korean-antispoof) |
+| [SpeechFake Korean subset](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md#3-do-the-results-carry-over-to-speechfake) | At 16 kHz, MMS-300M flagged 12 of 100 genuine SpeechFake clips and 0 of 457 on MiniIMin. [Five synthesis and conversion systems](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/systems.png) | [korean-antispoof](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/korean-antispoof) |
+| [EMIME cross-lingual replication](emime/README.md#original-16-khz-results) | Across 13 bilingual speakers and four cloning systems, doubling the noisy input at 10 dB SNR cut AASIST’s miss rate by 15.5 percentage points and raised its false alarm rate by 19.0 points. [Figure](emime/changes.svg) | [emime-replication](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/emime-replication) |
+| [EMIME telephone channels](emime/README.md#telephone-channel-extension) | Under G.711 μ-law and A-law, fading speech to noise reduced MMS-300M misses but also reduced how often genuine speech outranked its matched clone. [Protocol](EMIME_CHANNEL_PROTOCOL.ko.md) | [emime-telephony-96a7ea5](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/emime-telephony-96a7ea5) |
+
+### In-the-Wild experiments
+
+The pilot used 45 genuine and 27 fake recordings from 19 speakers. The follow-ups test which errors persist when the noise, input level, or excerpt changes.
+
+| Study and results | What the experiment showed | Code |
+| --- | --- | --- |
+| [Eight-condition pilot](pilot/README.md) | At 10 dB SNR, the two detectors missed only one fake in common, ItW-28266. AASIST flagged 27 genuine clips and MMS-300M flagged three. | [main · evaluation](evaluate_itw.py) |
+| [30 noise draws](noise30/README.md) | At 16 kHz and 10 dB, no draw reproduced the original four MMS-300M misses exactly. Both models missed ItW-28266 on 22 of 30 draws. [Figure](noise30/cases.svg) | [noise30](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/noise30) |
+| [ItW-28266 · Gain and noise spectrum](case28266/README.md) | Doubling the noisy waveform at fixed SNR corrected all 60 AASIST misses. MMS-300M still missed the same 41 trials. [Paired decisions](case28266/decisions.svg) | [case28266](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/case28266) |
+| [ItW-28266 · Common input level](case28266/README.md#would-setting-a-common-level-help) | At the target’s quiet level, AASIST accepted all 510 noisy trials as genuine across 17 clips with the same speaker label. [Counts](case28266/levels.csv) | [levels28266](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/levels28266) |
+| [ItW-28266 · Duration and endpoint](case28266/README.md#does-mms-need-the-missing-0961-seconds-of-speech) | Keeping the first two seconds identical and fading to noise reduced MMS-300M misses from 39/60 to 6/60 on fresh draws. [Counts](case28266/context.csv) | [context28266](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/context28266) |
+| [ItW-10602 · Combining detectors](case10602/README.md) | At a fixed false alarm budget, the fitted two-detector rule caught 30 more fake trials than MMS-300M alone. Removing this genuine clip and refitting erased the gain. [Figure](case10602/influence.svg) | [main · threshold analysis](and_influence.py) |
+
+**Scope.** These simulations are exploratory. The noise trials reuse the same clips, and both EMIME studies use the same [185 recordings](emime/README.md#where-the-185-recordings-come-from). The ItW-10602 analysis fitted thresholds on the evaluation sample. Performance on real calls remains an open question.
+
+## Reproduce the experiments
+
+[Korean evaluation](https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/REPRODUCE.md) · [EMIME replication](emime/REPRODUCE.md) · [EMIME channel run](https://github.com/geronimo03/telephony-spoof-eval/actions/runs/52901538593) · [In-the-Wild pilot](pilot/REPRODUCE.md) · [30 noise draws](noise30/REPRODUCE.md) · [ItW-28266 studies](case28266/REPRODUCE.md) · [ItW-10602 study](case10602/REPRODUCE.md)
+
+<details>
+<summary>Noise experiment figure, trial counts, and model references</summary>
+
+At 16 kHz and 10 dB SNR, MMS-300M missed 14.94% of fake trials over 30 fresh noise draws, compared with 14.81% in the pilot. AASIST missed 46.91% of fake trials over those draws.
 
 ![Paired decisions for the four original MMS misses across 30 noise seeds](noise30/cases.svg)
 
-[Per-seed metrics](noise30/by_seed.csv) · [Per-recording errors](noise30/by_recording.csv) · [Original MMS study](https://github.com/geronimo03/AntiDeepfake/tree/78d6c85c860b9d11892ac99360db53f4662a6e1c/experiments/telephony/pilot)
+[Per-seed metrics](noise30/by_seed.csv) · [Per-recording errors](noise30/by_recording.csv) · [AASIST adapter](aasist_adapter.py) · [Original MMS study](https://github.com/geronimo03/AntiDeepfake/tree/78d6c85c860b9d11892ac99360db53f4662a6e1c/experiments/telephony/pilot)
 
-The original NAVER AASIST documentation follows.
+</details>
 
 ---
+
+The original NAVER AASIST documentation follows.
 
 # AASIST
 
