@@ -1,0 +1,3 @@
+corpus,score,matched_rank,auroc
+MiniIMin,negative_RMS_dBFS,91.466083,91.486861
+SpeechFake,negative_RMS_dBFS,,88.81

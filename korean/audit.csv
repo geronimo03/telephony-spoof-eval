@@ -1,0 +1,5 @@
+corpus,label,n,distinct_windows,median_duration_s,median_rms_db,q25_rms_db,q75_rms_db,wrapped,limited,pcm_sat,level_sat
+MiniIMin,genuine,457,457,8.8435,-30.801749,-35.380058,-27.123069,0,0,1,0
+MiniIMin,spoof,2538,2538,7.6625,-19.488181,-20.383364,-17.049566,0,0,0,0
+SpeechFake,genuine,100,100,5.778,-23.81774,-26.115909,-21.116711,0,0,7,0
+SpeechFake,spoof,100,100,5.346375,-16.618224,-17.830335,-15.714909,0,0,27,0

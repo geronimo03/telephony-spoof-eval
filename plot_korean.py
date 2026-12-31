@@ -1,4 +1,4 @@
-"""Regenerate both report figures from aggregate tables only."""
+"""Regenerate the report figures from aggregate tables only."""
 import argparse
 from pathlib import Path
 
@@ -77,7 +77,7 @@ def secondary(folder):
     overall = {(r["model"], r["view"]): int(r["false_alarms"])
                for r in read_csv(folder/"speechfake.csv")}
     fig, ax = panel(622)
-    label(ax, 30, 32, "02    /    SPEECHFAKE     ·     KOREAN TEST SUBSET", 11, TEAL, True)
+    label(ax, 30, 32, "03    /    SPEECHFAKE     ·     KOREAN TEST SUBSET", 11, TEAL, True)
     label(ax, 30, 78, "Which systems get through at the frozen thresholds?", 20.5, bold=True)
     label(ax, 30, 117, "Each dot is one missed synthetic clip out of 20. The same clips are tested on both channels.", 13, MUTED)
     systems = (("CosyVoice", "TTS"), ("EdgeTTS", "TTS"), ("MeloTTS", "TTS"),
@@ -111,9 +111,65 @@ def secondary(folder):
     plt.close(fig)
 
 
+
+def variation(folder):
+    """Two descriptive slices at native level. Both use a common 0–100% scale."""
+    fig, ax = panel(675)
+    label(ax, 30, 32, "02    /    KOREAN SPEECH     ·     ERROR CONCENTRATION", 11, TEAL, True)
+    label(ax, 30, 74, "How do errors vary by speaker and synthetic voice?", 20.5, bold=True)
+    for j, (view, color) in enumerate([("16 kHz", BLUE), ("G.711 μ-law", TEAL)]):
+        x = 38 + 148*j
+        ax.scatter(x, 115, s=98, marker="o" if j == 0 else "D", c=color)
+        label(ax, x+18, 115, view, 12, color, True)
+    label(ax, 1170, 115, "Right-hand columns count errors on each path.", 11.5, MUTED, align="right")
+
+    def draw(x, title, file, model, unit, metric, count, n):
+        rows = [r for r in read_csv(folder/file) if r['model'] == model]
+        d = {(r[unit], r['view']): r for r in rows}
+        names = sorted({r[unit] for r in rows}, key=lambda key: (-float(d[key, 'wide16'][metric]), key))
+        label(ax, x, 169, title, 13.1, bold=True)
+        rule(ax, x, 191, 540, INK)
+        label(ax, x, 214, "Speaker" if unit == "speaker" else "Voice", 11.2, MUTED, True)
+        for t in [0, 50, 100]:
+            col = x+132+t*2.22
+            label(ax, col, 214, f"{t}%", 10, MUTED, align="center")
+            ax.plot([col, col], [231, 221+36*len(names)+20], lw=1, color=RULE, zorder=0)
+        for j, (v, c) in enumerate([("16 kHz", BLUE), ("μ-law", TEAL)]):
+            label(ax, x+449+85*j, 214, v, 10.8, c, True, "right")
+        for i, name in enumerate(names):
+            y = 250+36*i
+            label(ax, x, y, name.removesuffix("Neural"), 11.5)
+            coords = []
+            for j, (v, c, marker) in enumerate([("wide16", BLUE, "o"), ("mulaw", TEAL, "D")]):
+                r = d[name, v]
+                pos = (x+132+float(r[metric])*2.22, y-5.5+11*j)
+                coords.append(pos)
+                ax.scatter(*pos, s=53, color=c, marker=marker, zorder=3)
+                label(ax, x+449+85*j, y, f"{r[count]}/{r[n]}", 11, c, True, "right")
+            ax.plot(*zip(*coords), color="#8ca2b2", lw=1.5)
+    draw(30, "AASIST false alarms by genuine speaker", "speakers.csv", "aasist",
+         "speaker", "fpr", "false_alarms", "n_genuine")
+    draw(630, "MMS-300M misses by Azure voice", "voices.csv", "mms",
+         "voice", "miss", "misses", "n_spoof")
+    rule(ax, 630, 478, 540)
+    voices = [r for r in read_csv(folder/"voices.csv") if r['model'] == 'mms']
+    top = max((r for r in voices if r['view'] == 'wide16'), key=lambda r: int(r['misses']))
+    total = sum(int(r['misses']) for r in voices if r['view'] == 'wide16')
+    other = sum(int(r['misses']) for r in voices if r['view'] == 'mulaw' and r['voice'] != top['voice'])
+    name = top['voice'].removesuffix('Neural')
+    label(ax, 630, 511, f"At 16 kHz, {name} accounted for {top['misses']} of {total} MMS misses.", 11.5, bold=True)
+    label(ax, 630, 540, "Under μ-law, the other five voices together accounted", 11.5, MUTED)
+    label(ax, 630, 564, f"for {other} misses, compared with {total-int(top['misses'])} at 16 kHz.", 11.5, MUTED)
+    rule(ax, 30, 606, 1140)
+    label(ax, 30, 635, "The recording setup may vary across speakers. These comparisons cannot isolate the effect of speaker identity.", 11, MUTED)
+    fig.savefig(folder/"groups.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--folder", type=Path, default=ROOT/"korean")
     args = parser.parse_args()
     primary(args.folder)
+    variation(args.folder)
     secondary(args.folder)

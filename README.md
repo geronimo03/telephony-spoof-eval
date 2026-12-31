@@ -1,4 +1,18 @@
-# Telephony spoof evaluation
+# Korean audio deepfake detection on telephone channels
+
+**Do fewer missed deepfakes come at the cost of more genuine callers being flagged?** I tested frozen AASIST and MMS-300M anti-deepfake models on 3,195 Korean recordings across two datasets. I used the same two seconds of each recording to compare 16 kHz audio, 8 kHz linear PCM, G.711 μ-law and A-law, with controls for filter delay, bandwidth and input level.
+
+**[Read the study and see all figures](korean/README.md)** · [Design](korean/DESIGN.md) · [Reproduce the results](korean/REPRODUCE.md) · [Check counts offline](korean/check_tables.py)
+
+On the matched MiniIMin panel, **AASIST missed 143 fewer synthetic clips after μ-law but flagged 24 more genuine clips**. MMS-300M missed 86 more synthetics, while the genuine clip still scored higher in 99.71% of matched comparisons. Most of the AASIST miss reduction was already present on the linear 8 kHz path. For MMS, companding alone added 61 net misses.
+
+![Matched Korean panel with 457 genuine and 2,538 unique synthetic recordings](korean/matched.png)
+
+**Why the controls matter.** The quieter clip was genuine in 91.47% of matched comparisons. Setting both classes to the same RMS level reduced AASIST's 16 kHz matched ranking from 76.73% to 58.28%. MMS flagged 0/457 genuine clips in this panel but 12/100 in the [separate SpeechFake pilot](korean/README.md#3-do-the-results-carry-over-to-speechfake) at 16 kHz. These are exploratory simulations, with no calibration on Korean data.
+
+---
+
+## Earlier telephony studies
 
 **[Why did the AND gain disappear without ItW-10602?](case10602/README.md)** One genuine recording accounted for 11 of 13 false alarms removed by the fitted AASIST gate. Doubling only that recording's noisy waveform removed the entire 30-trial advantage after refitting. [Paired probes](case10602/influence.svg) · [Reproduce](case10602/REPRODUCE.md)
 
