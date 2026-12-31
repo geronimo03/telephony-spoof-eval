@@ -2,7 +2,7 @@
 
 **On the matched Korean panel, μ-law moved the two detectors in opposite directions.** AASIST accepted 143 fewer synthetic recordings but falsely flagged 24 more genuine ones. MMS-300M accepted 86 more synthetic recordings, even as it ranked the genuine recording higher in 99.71% of matched comparisons. The 8 kHz PCM control helps distinguish the effect of bandwidth from the additional effect of G.711 encoding.
 
-[Design before scoring](https://github.com/geronimo03/telephony-spoof-eval/blob/88772ddd7d458613d684596963fd08e5e309e8b8/korean/DESIGN.md) · [Methods](DESIGN.md) · [Reproduce](REPRODUCE.md) · [Check the tables](check_tables.py) · [Run on GitHub](https://github.com/geronimo03/telephony-spoof-eval/actions/runs/52919669977)
+**[한국어 실험 보고서 · PDF](Korean_antispoof_results_ko.pdf)** · [Design before scoring](https://github.com/geronimo03/telephony-spoof-eval/blob/88772ddd7d458613d684596963fd08e5e309e8b8/korean/DESIGN.md) · [Methods](DESIGN.md) · [Reproduce](REPRODUCE.md) · [Check the tables](check_tables.py) · [Run on GitHub](https://github.com/geronimo03/telephony-spoof-eval/actions/runs/52919669977)
 
 ## What was tested?
 
