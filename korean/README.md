@@ -80,3 +80,33 @@ These are exploratory measurements on fixed Korean recordings. The panels differ
 A confirmatory study would lock the operating point and minimum effect first, then recruit new Korean speakers with verified consent and no known training overlap. Collect genuine and cloned versions matched by speaker and text across held-out systems. Randomize levels independently of class, record both ends of real calls and retain the digital PCM control. Size the evaluation around independent speakers and the required precision for false alarms. Keep any Korean calibration set disjoint from the final test.
 
 [Data sources, environment and table definitions](REPRODUCE.md) · [Run provenance](provenance.csv)
+
+## Gain sweep — does changing volume change the verdict?
+
+**Protocol only. Model inference is pending.** On MiniIMin, ranking the quieter recording as genuine won 91.47% of 2,742 same-prompt comparisons. That measures a dataset bias. To test whether the detectors respond to gain, [gain_sweep.py](../gain_sweep.py) applies the same five RMS targets (−42, −36, −30, −24 and −20 dBFS) to every retained two-second window, regardless of label.
+
+Compare 16 kHz, 8 kHz PCM and G.711 μ-law and A-law. Two additional controls vary gain after decoding a fixed G.711 stream. A recording is excluded across all conditions if any view fails the clipping checks. Check class-specific exclusions before interpreting results. AASIST and MMS-300M keep their original thresholds.
+
+### Run without inference
+
+From the repository root, follow the [environment and data setup](REPRODUCE.md) and install pandas and matplotlib. Only the audits need the datasets. Set `SF_DIR` to the prepared SpeechFake folder.
+
+```bash
+python -m unittest -v test_gain_sweep
+python gain_sweep.py audit
+python gain_sweep.py audit --sf "$SF_DIR"
+```
+
+### Optional model inference and analysis
+
+Run these commands only when ready to score both panels with the pinned checkpoints.
+
+```bash
+for model in aasist mms; do
+    python gain_sweep.py "$model" || exit 1
+    python gain_sweep.py "$model" --sf "$SF_DIR" || exit 1
+done
+MPLBACKEND=Agg python gain_sweep.py analyze
+```
+
+Under `runs/gain/`, inspect `coverage.csv`, then compare score curves, false alarms, misses and decision flips relative to −30 dBFS in `curves.csv` and the PNG plots. `rank.csv` reports MiniIMin same-prompt comparisons on the retained panel. Keep raw scores local. See the [Korean guide](../GAIN_SWEEP_KO.md) for interpretation and limitations.
