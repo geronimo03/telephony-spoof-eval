@@ -12,6 +12,36 @@ On the matched MiniIMin panel, **AASIST missed 143 fewer synthetic clips after �
 
 ---
 
+## Gain sweep — does changing volume change the verdict?
+
+**Protocol only. Model inference is pending.** On MiniIMin, ranking the quieter recording as genuine won 91.47% of 2,742 same-prompt comparisons. That measures a dataset bias. To test whether the detectors respond to gain, [gain_sweep.py](gain_sweep.py) applies the same five RMS targets (−42, −36, −30, −24 and −20 dBFS) to every retained two-second window, regardless of label.
+
+Compare 16 kHz, 8 kHz PCM and G.711 μ-law and A-law. Two additional controls vary gain after decoding a fixed G.711 stream. A recording is excluded across all conditions if any view fails the clipping checks. Check class-specific exclusions before interpreting results. AASIST and MMS-300M keep their original thresholds.
+
+### Run without inference
+
+From the repository root, follow the [environment and data setup](korean/REPRODUCE.md) and install pandas and matplotlib. Only the audits need the datasets. Set `SF_DIR` to the prepared SpeechFake folder.
+
+```bash
+python -m unittest -v test_gain_sweep
+python gain_sweep.py audit
+python gain_sweep.py audit --sf "$SF_DIR"
+```
+
+### Optional model inference and analysis
+
+Run these commands only when ready to score both panels with the pinned checkpoints.
+
+```bash
+for model in aasist mms; do
+    python gain_sweep.py "$model" || exit 1
+    python gain_sweep.py "$model" --sf "$SF_DIR" || exit 1
+done
+MPLBACKEND=Agg python gain_sweep.py analyze
+```
+
+Under `runs/gain/`, inspect `coverage.csv`, then compare score curves, false alarms, misses and decision flips relative to −30 dBFS in `curves.csv` and the PNG plots. `rank.csv` reports MiniIMin same-prompt comparisons on the retained panel. Keep raw scores local. See the [Korean guide](GAIN_SWEEP_KO.md) for interpretation and limitations.
+
 ## Earlier telephony studies
 
 **[Why did the AND gain disappear without ItW-10602?](case10602/README.md)** One genuine recording accounted for 11 of 13 false alarms removed by the fitted AASIST gate. Doubling only that recording's noisy waveform removed the entire 30-trial advantage after refitting. [Paired probes](case10602/influence.svg) · [Reproduce](case10602/REPRODUCE.md)
