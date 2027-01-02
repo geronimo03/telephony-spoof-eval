@@ -14,33 +14,29 @@ On the matched MiniIMin panel, **AASIST missed 143 fewer synthetic clips after �
 
 ## Gain sweep — does changing volume change the verdict?
 
-**Protocol only. Model inference is pending.** On MiniIMin, ranking the quieter recording as genuine won 91.47% of 2,742 same-prompt comparisons. That measures a dataset bias. To test whether the detectors respond to gain, [gain_sweep.py](gain_sweep.py) applies the same five RMS targets (−42, −36, −30, −24 and −20 dBFS) to every retained two-second window, regardless of label.
+**Preprocessing audit complete. Gain-sweep inference is pending.** We chose the primary upper limit after checking clipping exclusions. Both profiles use the same levels for every class, keep the original audio and measure flips relative to −30 dBFS.
 
-Compare 16 kHz, 8 kHz PCM and G.711 μ-law and A-law. Two additional controls vary gain after decoding a fixed G.711 stream. A recording is excluded across all conditions if any view fails the clipping checks. Check class-specific exclusions before interpreting results. AASIST and MMS-300M keep their original thresholds.
+| Profile | Targets (dBFS) | MiniIMin excluded (genuine / synthetic) | SpeechFake excluded (genuine / synthetic) | Retained |
+|---|---|---:|---:|---:|
+| Primary (default) | −42, −36, −30, −24 | 4 / 0 | 2 / 5 | 3,184 |
+| Secondary | Primary plus −20 | 6 / 0 | 14 / 6 | 3,169 |
 
-### Run without inference
+Dropping −20 preserves 15 recordings, including 12 genuine SpeechFake clips. The 3,169 recordings shared by both profiles have identical input hashes for all 28 shared views. Compare the two endpoints on these same recordings to separate level changes from sample selection.
 
-From the repository root, follow the [environment and data setup](korean/REPRODUCE.md) and install pandas and matplotlib. Only the audits need the datasets. Set `SF_DIR` to the prepared SpeechFake folder.
+[Audit results, updated commands and paired analysis](korean/gain/README.md) · [Aggregate counts](korean/gain_audit.csv) · [Korean guide](GAIN_SWEEP_KO.md) · [Code](gain_sweep.py)
+
+### Reproduce the audit without inference
+
+Follow the [data setup](korean/REPRODUCE.md), install pandas and matplotlib and set `SF_DIR` to the prepared SpeechFake directory. Run from the repository root.
 
 ```bash
 python -m unittest -v test_gain_sweep
-python gain_sweep.py audit
-python gain_sweep.py audit --sf "$SF_DIR"
-```
-
-### Optional model inference and analysis
-
-Run these commands only when ready to score both panels with the pinned checkpoints.
-
-```bash
-for model in aasist mms; do
-    python gain_sweep.py "$model" || exit 1
-    python gain_sweep.py "$model" --sf "$SF_DIR" || exit 1
+for profile in primary secondary; do
+    python gain_sweep.py audit --profile "$profile" || exit 1
+    python gain_sweep.py audit --profile "$profile" --sf "$SF_DIR" || exit 1
 done
-MPLBACKEND=Agg python gain_sweep.py analyze
+python gain_sweep.py audit-summary
 ```
-
-Under `runs/gain/`, inspect `coverage.csv`, then compare score curves, false alarms, misses and decision flips relative to −30 dBFS in `curves.csv` and the PNG plots. `rank.csv` reports MiniIMin same-prompt comparisons on the retained panel. Keep raw scores local. See the [Korean guide](GAIN_SWEEP_KO.md) for interpretation and limitations.
 
 ## Earlier telephony studies
 
