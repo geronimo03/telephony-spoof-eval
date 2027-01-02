@@ -1,0 +1,118 @@
+name: Korean gain sweep CPU inference
+on:
+  push:
+    branches: [experiment/korean-antispoof]
+    paths: [.github/workflows/korean-gain.yml]
+permissions:
+  contents: read
+jobs:
+  gain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    env:
+      OMP_NUM_THREADS: 3
+      MKL_NUM_THREADS: 3
+      OPENBLAS_NUM_THREADS: 1
+      OMP_WAIT_POLICY: PASSIVE
+      MALLOC_MMAP_THRESHOLD_: 1073741824
+      MALLOC_TRIM_THRESHOLD_: -1
+      MALLOC_ARENA_MAX: 2
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.10'
+      - name: Install pinned CPU environment and verify public data
+        run: |
+          git clone --no-checkout https://github.com/geronimo03/AntiDeepfake.git ../AntiDeepfake
+          git -C ../AntiDeepfake checkout --detach 78d6c85c860b9d11892ac99360db53f4662a6e1c
+          bash ../AntiDeepfake/experiments/telephony/setup_cpu.sh
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          if [ "$SHARD" = 19 ]; then
+            python fetch_speechfake.py ../speechfake
+          fi
+          cat > gain_shard.py <<'PY'
+          import os, sys, csv, hashlib, gzip
+          from pathlib import Path
+          from types import SimpleNamespace
+          import gain_sweep as gain
+          import korean_run as kr
+          import korean_speechfake as sf
+          
+          part = int(os.environ['SHARD'])
+          model = sys.argv[1]
+          out = Path('runs/shard')
+          out.mkdir(parents=True, exist_ok=True)
+          folder = Path('../speechfake') if part == 19 else None
+          corpus = 'SpeechFake' if folder else 'MiniIMin'
+          if not folder:
+              panel = kr.panel
+              items = panel()[part::19]
+              kr.panel = lambda: items
+              if model == 'aasist':
+                  with kr.ThreadPoolExecutor(3) as pool:
+                      for _ in pool.map(kr.materialize, items):
+                          pass
+          for profile in gain.GRIDS:
+              gain.run(SimpleNamespace(task=model, sf=folder, profile=profile, out=out))
+              path = out / profile / f'{corpus}_{model}.csv'
+              with path.open() as src, gzip.open(out/f'{profile}-{model}.csv.gz','wt') as dst:
+                  writer = csv.writer(dst)
+                  writer.writerow(['clip','arm','level','digest','threshold','score','excluded'])
+                  for r in csv.DictReader(src):
+                      writer.writerow([r[k] for k in ('clip','arm','level','digest','threshold','score','excluded')])
+              print(corpus, profile, model, 'complete', flush=True)
+          PY
+          cat > recipient.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIECzCCAnOgAwIBAgIUc7o1sP4D/TNvZ21rJmDr+0g+D4wwDQYJKoZIhvcNAQEL
+          BQAwFTETMBEGA1UEAwwKR2FpbiBTd2VlcDAeFw0yNzAxMDIxNTA5MjBaFw0yNzAx
+          MTAxNTA5MjBaMBUxEzARBgNVBAMMCkdhaW4gU3dlZXAwggGiMA0GCSqGSIb3DQEB
+          AQUAA4IBjwAwggGKAoIBgQCsWjiHrajS442W0ZlqYc3Gg+U1fxX2iqr616fzmm2C
+          Kdm1hvAB7EH/ltN3m5XGEJzWNzT/r/6HVCCFqnj1rxwFAF1mOBm2KUJ7cmbjj6TH
+          CZ/4eLoLWFkxIo46F8ixa6fnwkgxc0xekqpilFutOLqdzDsJyTc78JqNC8mYc0GB
+          wH01rEabTqRFlTYAvftHN4LAgxlHS1qp3FJkhg6S9yOP1i6vlUw9DEHlycEMF+cL
+          UYMVaLMm825qi0EWO1oxO+rpGnR7UUp1Pi+jJPEBWWKBnh31wTxMfRGm7oVRNNSf
+          lH7eAkAo5VWn32rIRQLzprS3YRkFrpamO3r6QPzFkSXl/84dbW8k3fGi9xwi50Ce
+          OPN30X7QGqdLBIu4k9zXzD6QCB0DRRN3EcTz8dxZ0LdAZ12uJCF5eIWhncamvLNW
+          8PtU6lBQy+FAMYna0oHEJBfSNJaMgB8ZK3/rZUgmZu1CBXfni27dB16F+Z2FOTZm
+          NQJ3sHFKrMdvuNwGNWXmuxUCAwEAAaNTMFEwHQYDVR0OBBYEFJdYLfUTsbbN7N9U
+          JpQRKZXvyJieMB8GA1UdIwQYMBaAFJdYLfUTsbbN7N9UJpQRKZXvyJieMA8GA1Ud
+          EwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBAJszeYIsc8N+09haNz8DQpgE
+          53X2sbEPQfThltdfrHA5VNM1KrCUuOw5bd9Z0f6DuJ/0BU7/7jW4RiNI0t6M5soS
+          AATQ9iWkb9vhxN+fvWoSOeTTxp8OI0UST5JpOcPJe48HseeJ815AVTij1Gv693Wr
+          qDBk1FOEzEfc45n9EVIQFGE4HucQti5+Zki+ejStAZI1mcDy3PiwT1X2mWU5ai6o
+          g0myQdo7wvD1hn9RcsiUKQLmvW8NkfI3hqsbUotDuAGChWJtlfkM7ZARLgy3qpwd
+          17OdUuk8GQmo7+mro2YH0FFFiOSLs2S4D0wylwkCU3atqm1EXgPo2wtUKUZa04G9
+          d2Kh5sGe0sg1HXz0SaHuD+x5yJV7zMMgAFfQWkpUPrPNeMwjPQE33VzJk5FfU6h3
+          ukZvISk+66ldjyfK477HZA76FbhM8Lz+HQJTkVU8qd2bFQdURZTxkrVSI9XWBy6C
+          xGlEqeK1fjkLKkjPApE0IlCAQTF9JszAi+i2M9OZUA==
+          -----END CERTIFICATE-----
+          CERT
+      - name: Score both grids with frozen AASIST
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          python gain_shard.py aasist
+      - name: Score both grids with frozen MMS-300M
+        run: |
+          source ../AntiDeepfake/.venv-telephony/bin/activate
+          curl -fsSL --retry 5 --max-filesize 1269622944 -o ../model.safetensors https://huggingface.co/nii-yamagishilab/mms-300m-anti-deepfake/resolve/7928e119e09f616b2ce698892e00ca22dbaa40bf/model.safetensors
+          python gain_shard.py mms
+      - name: Encrypt score tables for local comparison
+        run: |
+          tar -cf scores.tar runs/shard/*.csv.gz
+          openssl cms -encrypt -binary -aes-256-cbc -in scores.tar -outform DER -out scores.cms recipient.pem
+          sha256sum scores.cms
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: gain-${{ matrix.shard }}
+          path: scores.cms
+          if-no-files-found: error
+          retention-days: 1
