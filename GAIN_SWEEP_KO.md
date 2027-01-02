@@ -1,30 +1,46 @@
 # 한국어 음성 딥페이크 탐지기의 음량 민감도
 
-[experiment/korean-antispoof](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/korean-antispoof) 루트에 두 Python 파일을 둔다. 기존 korean/REPRODUCE.md의 의존성, 데이터 준비, 체크포인트와 인접 AntiDeepfake 저장소 구성을 유지한다. 추가 분석 패키지는 pandas와 matplotlib이다. 기존 파일은 수정하지 않는다.
+[브랜치 루트](https://github.com/geronimo03/telephony-spoof-eval/tree/experiment/korean-antispoof)에서 실행한다. [기존 환경과 데이터 준비](korean/REPRODUCE.md) 절차를 따르고 pandas와 matplotlib를 설치한다. SF_DIR은 manifest.csv가 들어 있는 SpeechFake 폴더다.
 
 ## 추론 없이 확인
 
-    python -m unittest -v test_gain_sweep
-    python gain_sweep.py audit
-    python gain_sweep.py audit --sf "$SF_DIR"
+```bash
+python -m unittest -v test_gain_sweep
+for profile in primary secondary; do
+    python gain_sweep.py audit --profile "$profile" || exit 1
+    python gain_sweep.py audit --profile "$profile" --sf "$SF_DIR" || exit 1
+done
+python gain_sweep.py audit-summary
+```
 
-단위 테스트에는 음성과 가중치가 필요 없다. audit은 실제 데이터가 필요하고 MiniIMin 캐시가 없으면 기존 로더가 다운로드할 수 있다. audit CSV에서 excluded가 비어 있지 않은 행을 먼저 확인한다. 성공한 녹음은 34행, 제외된 녹음은 한 행이다. 분석 전에 클래스별 유지율과 화자별 손실을 확인한다. 손실이 크면 점수를 보기 전에 LEVELS 상한을 낮추고 별도 --out 경로에서 전체 절차를 반복한다. REF는 그리드에 유지한다.
+기본 프로필 primary는 −42, −36, −30, −24 dBFS를 사용한다. secondary는 −20 dBFS를 추가한다. 프로필마다 모든 음량·채널을 통과해야 해당 녹음을 유지한다. 포함한 녹음은 각각 28행과 34행, 제외한 녹음은 첫 실패 사유 한 행으로 기록한다. 단위 테스트에는 합성 신호와 모의 점수만 사용한다.
 
-## 추후 실제 실행
+기본 출력은 runs/gain 아래에 저장하며 --out으로 루트 경로를 바꿀 수 있다. 모든 단계에 같은 루트를 지정한다. 이전 버전에서 루트에 직접 저장한 CSV는 읽지 않는다. audit-summary는 두 말뭉치의 네 audit 파일을 읽어 클래스별 분모와 녹음 ID, 레이블, 공통 입력 해시를 대조한다. common/gain_audit.csv는 [공개 집계표](korean/gain_audit.csv)와 비교할 수 있다. pairs와 quiet_rank_pct는 프로필별 MiniIMin 전체의 쌍 통계로 두 클래스 행에 반복되므로 더하지 않는다. common/members.csv와 녹음별 파일은 로컬에만 둔다.
 
-아래 명령은 모델을 실행한다. 두 모델은 별도 프로세스로 실행한다. 같은 경로에 재실행하면 결과가 교체된다.
+## 추후 추론과 비교
 
+아래 반복문은 추론을 실행한다. 체크포인트와 인접 AntiDeepfake 저장소를 먼저 준비한다. 같은 경로의 결과는 재실행 시 교체된다.
+
+```bash
+for profile in primary secondary; do
     for model in aasist mms; do
-        python gain_sweep.py "$model" || exit 1
-        python gain_sweep.py "$model" --sf "$SF_DIR" || exit 1
+        python gain_sweep.py "$model" --profile "$profile" || exit 1
+        python gain_sweep.py "$model" --profile "$profile" --sf "$SF_DIR" || exit 1
     done
-    MPLBACKEND=Agg python gain_sweep.py analyze
+done
+MPLBACKEND=Agg python gain_sweep.py compare
+```
 
-기본 출력은 runs/gain이다. 원시 점수는 로컬에 보관한다. analyze는 해당 폴더의 *_aasist.csv 및 *_mms.csv를 읽는다. 한 모델만 있어도 분석하므로 두 모델 비교 전 파일 수를 확인한다.
+compare 자체는 추론을 실행하지 않는다. 네 audit 파일과 여덟 점수 파일을 읽어 양쪽 프로필의 전체 분석과 공통 표본 분석을 수행한다. 한 프로필만 분석할 때는 python gain_sweep.py analyze --profile primary처럼 실행한다.
+
+- primary/와 secondary/에는 각 프로필 전체의 결과가 저장된다. common/primary/와 common/secondary/에는 동일한 녹음 3,169개만 사용한 결과가 저장된다.
+- common/repeat_check.csv는 동일한 입력을 두 번 채점했을 때 점수 차이의 최댓값과 판정 불일치 건수를 보여준다. 차이가 있으면 입력 배치 등 수치 재현성을 점검한다.
+- common/paired_endpoints.csv는 보조 실험 내에서 같은 녹음의 −20 점수에서 −24 점수를 뺀다. flip_rate는 두 끝점 사이의 판정 반전율이다. new_errors와 resolved는 새로 생긴 오류와 해소된 오류의 건수다. any_flip_24와 any_flip_20은 각각 네 수준과 다섯 수준에서 −30 기준으로 한 번이라도 뒤집힌 비율이다. additional_flips는 −20을 추가해야 처음 반전되는 녹음 수다. 모든 지표는 말뭉치·모델·채널·클래스별로 구분한다.
+- 주 실험 전체와 공통 표본의 같은 음량 결과를 비교하면 표본 선택의 영향을 볼 수 있다. 서로 다른 표본에서 계산한 두 상한의 오류율 차이는 음량 변화만으로 설명할 수 없다.
 
 ## 무엇을 고정했나
 
-- 기존과 동일한 16 kHz 중앙 32,000 샘플을 사용한다. 짧은 입력은 반복한다. 무음 구간까지 포함한 RMS이며 지각 음량과 다르다. 모든 녹음에 동일하게 −42, −36, −30, −24, −20 dBFS를 적용한다. 원음은 별도 보존한다.
+- 기존과 동일한 16 kHz 중앙 32,000 샘플을 사용한다. 짧은 입력은 반복한다. 무음 구간까지 포함한 RMS이며 지각 음량과 다르다. 각 프로필 안에서는 녹음의 클래스와 관계없이 같은 목표 음량을 적용한다. 원음은 별도 보존한다.
 - wide16, pcm8, mulaw, alaw는 채널 전에 조절한다. 8 kHz 경로는 기존 인과 FIR과 PCM 변환을 사용하고 16 kHz로 복원한다. received_db로 실제 입력을 확인한다. post_mulaw와 post_alaw는 각각 −30 dBFS 송신본을 한 번 복호화한 뒤 같은 파형의 크기만 바꾼다. 두 실험의 가로축은 각각 송신 및 수신 목표다. 직접 뺄셈으로 코덱 효과를 추정하지 않는다.
 - 원본 창이 PCM 레일에 닿거나 조절 후 피크가 0.98을 넘거나 채널 PCM 포화, 출력 피크 1 이상이 발생하면 녹음 전체를 제외한다. 리미터를 쓰지 않는다. 이미 녹음 단계에서 생긴 왜곡을 모두 검출할 수는 없다.
 - 기존 setup_model과 THRESHOLDS를 사용한다. 점수가 임계값 이상이면 정상이다. 모델 간 입력 해시와 그리드를 검사한다. 원시 점수의 척도는 모델마다 다르다.
