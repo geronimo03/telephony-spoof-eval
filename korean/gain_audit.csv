@@ -1,0 +1,9 @@
+corpus,profile,upper_dbfs,label,total,retained,excluded,excluded_pct,common,source_rail,headroom,output_peak,pcm_saturation,silent_or_invalid,invalid_source,pairs,quiet_rank_pct
+MiniIMin,primary,-24,genuine,457,453,4,0.8753,451,0,0,3,1,0,0,2718,92.126564
+MiniIMin,primary,-24,synthetic,2538,2538,0,0.0,2538,0,0,0,0,0,0,2718,92.126564
+MiniIMin,secondary,-20,genuine,457,451,6,1.3129,451,0,2,3,1,0,0,2706,92.091648
+MiniIMin,secondary,-20,synthetic,2538,2538,0,0.0,2538,0,0,0,0,0,0,2706,92.091648
+SpeechFake,primary,-24,genuine,100,98,2,2.0,86,2,0,0,0,0,0,,
+SpeechFake,primary,-24,synthetic,100,95,5,5.0,94,3,0,1,1,0,0,,
+SpeechFake,secondary,-20,genuine,100,86,14,14.0,86,2,12,0,0,0,0,,
+SpeechFake,secondary,-20,synthetic,100,94,6,6.0,94,3,1,1,1,0,0,,
